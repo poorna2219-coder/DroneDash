@@ -1,0 +1,60 @@
+{
+  "levelNumber": 13,
+  "name": "Cyber Tunnel",
+  "subtitle": "Sub-Grid Conduit Run",
+  "description": "Thread neon underground data conduits, shifting circuit barriers, laser matrices, and ultra-narrow cyber passages.",
+  "worldTheme": "cyber_tunnel",
+  "difficulty": "HARD",
+  "targetRings": 17,
+  "parTimeMs": 39000,
+  "timeLimitMs": 61000,
+  "baseSpeed": 1.48,
+  "batteryDrainPerSec": 3.05,
+  "accentColor": "#22d3ee",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "finishStyle": "cyber_core",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": true, "gravityWorld": false, "skyFortress": false,
+    "skyTop": "#010914",
+    "skyMid": "#082f49",
+    "skyBottom": "#0f172a",
+    "horizonGlow": "#22d3ee",
+    "cloudTint": "rgba(34, 211, 238, 0.14)",
+    "gridColor": "rgba(52, 211, 153, 0.20)",
+    "silhouetteColor": "#020617",
+    "starCount": 25
+  },
+  "mechanics": {
+    "windForceX": 28, "windForceY": 0, "gustAmplitudeX": 22, "gustAmplitudeY": 20, "gustFrequency": 1.4,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 1.0, "airDragMultiplier": 0.90, "darkVisibility": 0, "magneticPulse": 0,
+    "heatIntensity": 0, "oceanCurrentStrength": 0
+  },
+  "completionCondition": { "minRings": 17, "maxTimeMs": 61000, "minHealthPct": 20 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 6, "label": "Firewall Node" },
+    { "id": "cp-2", "ringThreshold": 12, "label": "Mainframe Bus" }
+  ],
+  "obstaclePlacements": [
+    { "type": "cyber_passage", "delaySec": 0.9, "yRatio": 0.50, "width": 168, "height": 122, "speed": 286, "amplitude": 28, "frequency": 1.5 },
+    { "type": "laser_gate", "delaySec": 2.05, "yRatio": 0.50, "width": 26, "height": 195, "speed": 288, "cycleSec": 2.3, "activeRatio": 0.52 },
+    { "type": "moving_platform", "delaySec": 3.2, "yRatio": 0.38, "width": 112, "height": 22, "speed": 292, "amplitude": 64, "frequency": 2.4 },
+    { "type": "cyber_passage", "delaySec": 4.35, "yRatio": 0.44, "width": 172, "height": 118, "speed": 294, "amplitude": 34, "frequency": 1.65 },
+    { "type": "laser_gate", "delaySec": 5.5, "yRatio": 0.50, "width": 26, "height": 205, "speed": 296, "cycleSec": 2.15, "activeRatio": 0.54 },
+    { "type": "rotating_barrier", "delaySec": 6.65, "yRatio": 0.60, "width": 136, "height": 14, "speed": 295, "angularSpeed": -2.65 },
+    { "type": "cyber_passage", "delaySec": 7.8, "yRatio": 0.54, "width": 176, "height": 114, "speed": 300, "amplitude": 32, "frequency": 1.75 }
+  ],
+  "collectiblePlacements": [
+    { "type": "energy_ring", "delaySec": 0.45, "yRatio": 0.50, "radius": 22, "speed": 286, "amplitude": 10, "frequency": 2.4 },
+    { "type": "coin", "delaySec": 1.4, "yRatio": 0.34, "radius": 13, "speed": 290, "amplitude": 12, "frequency": 2.8 },
+    { "type": "energy_ring", "delaySec": 2.55, "yRatio": 0.44, "radius": 22, "speed": 290, "amplitude": 12, "frequency": 2.3 },
+    { "type": "battery_pack", "delaySec": 3.7, "yRatio": 0.62, "radius": 16, "speed": 276, "amplitude": 10, "frequency": 2.0 },
+    { "type": "energy_ring", "delaySec": 4.85, "yRatio": 0.46, "radius": 22, "speed": 294, "amplitude": 12, "frequency": 2.5 },
+    { "type": "charging_station", "delaySec": 5.95, "yRatio": 0.52, "radius": 22, "speed": 258, "amplitude": 8, "frequency": 1.6 },
+    { "type": "bonus_collectible", "delaySec": 7.05, "yRatio": 0.30, "radius": 17, "speed": 296, "amplitude": 14, "frequency": 2.7 }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "levelNumber": 14,
+  "name": "Gravity World",
+  "subtitle": "Tri-Anomaly Sector",
+  "description": "Adapt instantaneously across alternating Reverse-Gravity, Zero-Gravity float, and Heavy-Gravity wells while dodging orbital barriers.",
+  "worldTheme": "gravity_world",
+  "difficulty": "VERY HARD",
+  "targetRings": 18,
+  "parTimeMs": 41000,
+  "timeLimitMs": 64000,
+  "baseSpeed": 1.50,
+  "batteryDrainPerSec": 3.15,
+  "accentColor": "#c084fc",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "finishStyle": "gravity_singularity",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": true, "skyFortress": false,
+    "skyTop": "#09041c",
+    "skyMid": "#2e1065",
+    "skyBottom": "#1e1b4b",
+    "horizonGlow": "#e879f9",
+    "cloudTint": "rgba(192, 132, 252, 0.14)",
+    "gridColor": "rgba(192, 132, 252, 0.22)",
+    "silhouetteColor": "#1e1b4b",
+    "starCount": 120
+  },
+  "mechanics": {
+    "windForceX": -14, "windForceY": 0, "gustAmplitudeX": 16, "gustAmplitudeY": 24, "gustFrequency": 1.2,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 0.95, "airDragMultiplier": 0.85, "darkVisibility": 0, "magneticPulse": 0.15,
+    "heatIntensity": 0, "oceanCurrentStrength": 0
+  },
+  "completionCondition": { "minRings": 18, "maxTimeMs": 64000, "minHealthPct": 25 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 6, "label": "Null-G Buoy" },
+    { "id": "cp-2", "ringThreshold": 12, "label": "Singularity Rim" }
+  ],
+  "obstaclePlacements": [
+    { "type": "gravity_zone", "anchor": "reverse", "delaySec": 0.9, "yRatio": 0.48, "radius": 170, "speed": 270, "amplitude": 20, "frequency": 1.25 },
+    { "type": "moving_platform", "delaySec": 2.0, "yRatio": 0.30, "width": 112, "height": 22, "speed": 284, "amplitude": 56, "frequency": 2.25 },
+    { "type": "gravity_zone", "anchor": "zero", "delaySec": 3.15, "yRatio": 0.54, "radius": 175, "speed": 274, "amplitude": 22, "frequency": 1.35 },
+    { "type": "rotating_barrier", "delaySec": 4.3, "yRatio": 0.62, "width": 138, "height": 14, "speed": 288, "angularSpeed": 2.55 },
+    { "type": "gravity_zone", "anchor": "heavy", "delaySec": 5.45, "yRatio": 0.44, "radius": 175, "speed": 278, "amplitude": 24, "frequency": 1.45 },
+    { "type": "electric_obstacle", "delaySec": 6.6, "yRatio": 0.36, "width": 118, "height": 18, "speed": 292, "angularSpeed": -0.9, "amplitude": 40, "frequency": 2.4 },
+    { "type": "gravity_zone", "anchor": "reverse", "delaySec": 7.75, "yRatio": 0.56, "radius": 180, "speed": 284, "amplitude": 24, "frequency": 1.5 }
+  ],
+  "collectiblePlacements": [
+    { "type": "energy_crystal", "delaySec": 0.5, "yRatio": 0.42, "radius": 20, "speed": 274, "amplitude": 18, "frequency": 2.1 },
+    { "type": "coin", "delaySec": 1.4, "yRatio": 0.68, "radius": 13, "speed": 280, "amplitude": 14, "frequency": 2.5 },
+    { "type": "energy_ring", "delaySec": 2.5, "yRatio": 0.48, "radius": 22, "speed": 278, "amplitude": 16, "frequency": 2.1 },
+    { "type": "battery_pack", "delaySec": 3.6, "yRatio": 0.32, "radius": 16, "speed": 268, "amplitude": 12, "frequency": 2.0 },
+    { "type": "energy_crystal", "delaySec": 4.7, "yRatio": 0.58, "radius": 20, "speed": 282, "amplitude": 18, "frequency": 2.2 },
+    { "type": "charging_station", "delaySec": 5.8, "yRatio": 0.46, "radius": 22, "speed": 252, "amplitude": 8, "frequency": 1.6 },
+    { "type": "bonus_collectible", "delaySec": 6.95, "yRatio": 0.28, "radius": 17, "speed": 286, "amplitude": 16, "frequency": 2.6 }
+  ]
+}

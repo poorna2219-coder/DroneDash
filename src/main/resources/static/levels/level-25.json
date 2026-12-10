@@ -1,0 +1,66 @@
+{
+  "levelNumber": 25,
+  "name": "Final Sky Mission",
+  "subtitle": "Sovereign Sentinel Finale",
+  "description": "Conquer the multi-stage final sky mission, outmaneuver the Sky Sovereign Sentinel boss encounter, and claim the Sovereign Crown!",
+  "worldTheme": "sky_finale",
+  "difficulty": "VERY HARD",
+  "targetRings": 25,
+  "parTimeMs": 48000,
+  "timeLimitMs": 76000,
+  "baseSpeed": 1.80,
+  "batteryDrainPerSec": 3.75,
+  "accentColor": "#facc15",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "progressiveTempo": true,
+  "isFinalMission": true,
+  "finishStyle": "sky_crown_finale",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "lightningValley": false, "hauntedSky": false, "timeWarp": false, "magneticStorm": false, "dragonsFlight": false,
+    "crystalKingdom": false, "cyberpunkMetropolis": false, "blackHoleEscape": false, "ultimateArena": false, "finalSkyMission": true,
+    "skyTop": "#07112e",
+    "skyMid": "#1e3a8a",
+    "skyBottom": "#b45309",
+    "horizonGlow": "#fde047",
+    "cloudTint": "rgba(254, 249, 195, 0.24)",
+    "gridColor": "rgba(250, 204, 21, 0.24)",
+    "silhouetteColor": "#1e293b",
+    "starCount": 95
+  },
+  "mechanics": {
+    "windForceX": -30, "windForceY": -12, "gustAmplitudeX": 26, "gustAmplitudeY": 42, "gustFrequency": 1.5,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 1.0, "airDragMultiplier": 0.94, "darkVisibility": 0, "magneticPulse": 0.4,
+    "heatIntensity": 0.25, "oceanCurrentStrength": 0, "lightningIntensity": 0.25
+  },
+  "completionCondition": { "minRings": 25, "maxTimeMs": 76000, "minHealthPct": 50 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 8, "label": "Stratos Gate" },
+    { "id": "cp-2", "ringThreshold": 16, "label": "Sentinel Ascent" }
+  ],
+  "obstaclePlacements": [
+    { "type": "security_barrier", "delaySec": 0.85, "yRatio": 0.36, "width": 146, "height": 16, "speed": 300, "angularSpeed": 2.65, "amplitude": 40, "frequency": 1.9 },
+    { "type": "moving_gate", "delaySec": 1.9, "yRatio": 0.50, "width": 46, "height": 156, "speed": 298, "cycleSec": 2.2, "activeRatio": 0.46 },
+    { "type": "timed_electric_barrier", "delaySec": 2.95, "yRatio": 0.48, "width": 26, "height": 230, "speed": 306, "cycleSec": 2.0, "activeRatio": 0.45 },
+    { "type": "reflective_barrier", "delaySec": 4.0, "yRatio": 0.60, "width": 146, "height": 16, "speed": 310, "angularSpeed": -2.85, "amplitude": 46, "frequency": 2.1 },
+    { "type": "dragon_obstacle", "delaySec": 5.05, "yRatio": 0.46, "radius": 30, "speed": 284, "amplitude": 84, "frequency": 2.1, "cycleSec": 2.2 },
+    { "type": "laser_gate", "delaySec": 6.1, "yRatio": 0.50, "width": 26, "height": 200, "speed": 312, "cycleSec": 1.95, "activeRatio": 0.52 },
+    { "type": "gravity_zone", "anchor": "reverse", "delaySec": 7.15, "yRatio": 0.44, "radius": 178, "speed": 296, "amplitude": 26, "frequency": 1.45 },
+    { "type": "rotating_barrier", "delaySec": 8.2, "yRatio": 0.54, "width": 154, "height": 14, "speed": 318, "angularSpeed": 3.05 }
+  ],
+  "collectiblePlacements": [
+    { "type": "dragon_relic", "delaySec": 0.45, "yRatio": 0.44, "radius": 20, "speed": 296, "amplitude": 18, "frequency": 2.2 },
+    { "type": "energy_crystal", "delaySec": 1.35, "yRatio": 0.62, "radius": 20, "speed": 300, "amplitude": 16, "frequency": 2.3 },
+    { "type": "time_switch", "delaySec": 2.3, "yRatio": 0.34, "radius": 19, "speed": 290, "amplitude": 12, "frequency": 2.4 },
+    { "type": "energy_ring", "delaySec": 3.25, "yRatio": 0.52, "radius": 22, "speed": 304, "amplitude": 14, "frequency": 2.2 },
+    { "type": "battery_pack", "delaySec": 4.2, "yRatio": 0.64, "radius": 16, "speed": 288, "amplitude": 12, "frequency": 2.0 },
+    { "type": "charging_station", "delaySec": 5.2, "yRatio": 0.46, "radius": 22, "speed": 264, "amplitude": 8, "frequency": 1.6 },
+    { "type": "bonus_collectible", "delaySec": 6.2, "yRatio": 0.28, "radius": 17, "speed": 308, "amplitude": 18, "frequency": 2.6 },
+    { "type": "dragon_relic", "delaySec": 7.2, "yRatio": 0.54, "radius": 20, "speed": 310, "amplitude": 18, "frequency": 2.5 }
+  ]
+}

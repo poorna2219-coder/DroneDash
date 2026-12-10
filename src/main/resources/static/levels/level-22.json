@@ -1,0 +1,62 @@
+{
+  "levelNumber": 22,
+  "name": "Cyberpunk Metropolis",
+  "subtitle": "Anti-Gravity Skyway Sector",
+  "description": "Blitz through holographic skyscrapers in inverted gravity lanes dodging airborne traffic and synchronized cyber laser matrices.",
+  "worldTheme": "cyberpunk",
+  "difficulty": "VERY HARD",
+  "targetRings": 22,
+  "parTimeMs": 43000,
+  "timeLimitMs": 68000,
+  "baseSpeed": 1.70,
+  "batteryDrainPerSec": 3.58,
+  "accentColor": "#22d3ee",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "finishStyle": "metro_skyway",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "lightningValley": false, "hauntedSky": false, "timeWarp": false, "magneticStorm": false, "dragonsFlight": false,
+    "crystalKingdom": false, "cyberpunkMetropolis": true, "blackHoleEscape": false, "ultimateArena": false, "finalSkyMission": false,
+    "skyTop": "#050317",
+    "skyMid": "#1e0b36",
+    "skyBottom": "#082f49",
+    "horizonGlow": "#22d3ee",
+    "cloudTint": "rgba(34, 211, 238, 0.16)",
+    "gridColor": "rgba(236, 72, 153, 0.24)",
+    "silhouetteColor": "#090720",
+    "starCount": 90
+  },
+  "mechanics": {
+    "windForceX": 26, "windForceY": 0, "gustAmplitudeX": 20, "gustAmplitudeY": 24, "gustFrequency": 1.4,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": -0.75, "airDragMultiplier": 0.92, "darkVisibility": 0.12, "magneticPulse": 0.25,
+    "heatIntensity": 0, "oceanCurrentStrength": 0, "lightningIntensity": 0
+  },
+  "completionCondition": { "minRings": 22, "maxTimeMs": 68000, "minHealthPct": 45 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 8, "label": "Holo Interchange" },
+    { "id": "cp-2", "ringThreshold": 15, "label": "Megatower Hub" }
+  ],
+  "obstaclePlacements": [
+    { "type": "traffic_vehicle", "delaySec": 0.85, "yRatio": 0.34, "width": 106, "height": 34, "speed": 318, "amplitude": 28, "frequency": 2.1 },
+    { "type": "laser_gate", "delaySec": 1.9, "yRatio": 0.50, "width": 26, "height": 195, "speed": 298, "cycleSec": 2.1, "activeRatio": 0.52 },
+    { "type": "building_passage", "delaySec": 2.95, "yRatio": 0.46, "width": 160, "height": 126, "speed": 294 },
+    { "type": "traffic_vehicle", "delaySec": 4.0, "yRatio": 0.64, "width": 112, "height": 34, "speed": 330, "amplitude": 32, "frequency": 2.4 },
+    { "type": "cyber_passage", "delaySec": 5.05, "yRatio": 0.52, "width": 172, "height": 118, "speed": 302, "amplitude": 30, "frequency": 1.7 },
+    { "type": "laser_gate", "delaySec": 6.1, "yRatio": 0.50, "width": 26, "height": 205, "speed": 306, "cycleSec": 1.95, "activeRatio": 0.54 },
+    { "type": "traffic_vehicle", "delaySec": 7.15, "yRatio": 0.42, "width": 118, "height": 36, "speed": 340, "amplitude": 34, "frequency": 2.6 }
+  ],
+  "collectiblePlacements": [
+    { "type": "energy_ring", "delaySec": 0.45, "yRatio": 0.38, "radius": 22, "speed": 294, "amplitude": 14, "frequency": 2.3 },
+    { "type": "coin", "delaySec": 1.35, "yRatio": 0.62, "radius": 13, "speed": 300, "amplitude": 12, "frequency": 2.8 },
+    { "type": "energy_ring", "delaySec": 2.35, "yRatio": 0.46, "radius": 22, "speed": 298, "amplitude": 14, "frequency": 2.2 },
+    { "type": "battery_pack", "delaySec": 3.45, "yRatio": 0.28, "radius": 16, "speed": 284, "amplitude": 12, "frequency": 2.0 },
+    { "type": "bonus_collectible", "delaySec": 4.5, "yRatio": 0.66, "radius": 17, "speed": 304, "amplitude": 16, "frequency": 2.6 },
+    { "type": "charging_station", "delaySec": 5.55, "yRatio": 0.44, "radius": 22, "speed": 264, "amplitude": 8, "frequency": 1.6 },
+    { "type": "energy_ring", "delaySec": 6.6, "yRatio": 0.54, "radius": 22, "speed": 304, "amplitude": 14, "frequency": 2.4 }
+  ]
+}

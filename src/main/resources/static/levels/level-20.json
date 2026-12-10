@@ -1,0 +1,62 @@
+{
+  "levelNumber": 20,
+  "name": "Dragon's Flight",
+  "subtitle": "Mythic Wyvern Archipelago",
+  "description": "Soar past colossal fire-breathing dragons and ancient sky ruins while claiming sacred Dragon Relics in the ultimate expert test.",
+  "worldTheme": "dragon_sky",
+  "difficulty": "EXPERT",
+  "targetRings": 22,
+  "parTimeMs": 44000,
+  "timeLimitMs": 66000,
+  "baseSpeed": 1.66,
+  "batteryDrainPerSec": 3.50,
+  "accentColor": "#fbbf24",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "progressiveTempo": true,
+  "finishStyle": "dragon_shrine",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "lightningValley": false, "hauntedSky": false, "timeWarp": false, "magneticStorm": false, "dragonsFlight": true,
+    "skyTop": "#240814",
+    "skyMid": "#7c2d12",
+    "skyBottom": "#d97706",
+    "horizonGlow": "#fde047",
+    "cloudTint": "rgba(254, 240, 138, 0.22)",
+    "gridColor": "rgba(251, 191, 36, 0.24)",
+    "silhouetteColor": "#29121a",
+    "starCount": 40
+  },
+  "mechanics": {
+    "windForceX": -26, "windForceY": -18, "gustAmplitudeX": 22, "gustAmplitudeY": 40, "gustFrequency": 1.4,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 1.04, "airDragMultiplier": 0.94, "darkVisibility": 0, "magneticPulse": 0,
+    "heatIntensity": 0.45, "oceanCurrentStrength": 0, "lightningIntensity": 0
+  },
+  "completionCondition": { "minRings": 22, "maxTimeMs": 66000, "minHealthPct": 45 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 8, "label": "Wyvern Nest" },
+    { "id": "cp-2", "ringThreshold": 15, "label": "Elder Ridge" }
+  ],
+  "obstaclePlacements": [
+    { "type": "dragon_obstacle", "delaySec": 0.95, "yRatio": 0.48, "radius": 28, "speed": 260, "amplitude": 84, "frequency": 1.9, "cycleSec": 2.5 },
+    { "type": "moving_platform", "delaySec": 2.1, "yRatio": 0.34, "width": 118, "height": 22, "speed": 298, "amplitude": 56, "frequency": 2.3 },
+    { "type": "lava_geyser", "anchor": "bottom", "delaySec": 3.25, "yRatio": 0.80, "width": 56, "height": 265, "speed": 296, "cycleSec": 2.2, "activeRatio": 0.44 },
+    { "type": "dragon_obstacle", "delaySec": 4.4, "yRatio": 0.54, "radius": 30, "speed": 268, "amplitude": 90, "frequency": 2.1, "cycleSec": 2.3 },
+    { "type": "rotating_barrier", "delaySec": 5.55, "yRatio": 0.40, "width": 150, "height": 14, "speed": 304, "angularSpeed": -2.85 },
+    { "type": "security_barrier", "delaySec": 6.7, "yRatio": 0.62, "width": 152, "height": 16, "speed": 306, "angularSpeed": 2.9, "amplitude": 42, "frequency": 2.0 },
+    { "type": "dragon_obstacle", "delaySec": 7.85, "yRatio": 0.46, "radius": 32, "speed": 276, "amplitude": 94, "frequency": 2.25, "cycleSec": 2.15 }
+  ],
+  "collectiblePlacements": [
+    { "type": "dragon_relic", "delaySec": 0.5, "yRatio": 0.44, "radius": 20, "speed": 290, "amplitude": 18, "frequency": 2.2 },
+    { "type": "energy_crystal", "delaySec": 1.45, "yRatio": 0.64, "radius": 20, "speed": 294, "amplitude": 16, "frequency": 2.3 },
+    { "type": "dragon_relic", "delaySec": 2.5, "yRatio": 0.32, "radius": 20, "speed": 296, "amplitude": 18, "frequency": 2.4 },
+    { "type": "battery_pack", "delaySec": 3.6, "yRatio": 0.52, "radius": 16, "speed": 284, "amplitude": 12, "frequency": 2.0 },
+    { "type": "bonus_collectible", "delaySec": 4.7, "yRatio": 0.68, "radius": 17, "speed": 302, "amplitude": 18, "frequency": 2.6 },
+    { "type": "charging_station", "delaySec": 5.8, "yRatio": 0.42, "radius": 22, "speed": 262, "amplitude": 8, "frequency": 1.6 },
+    { "type": "dragon_relic", "delaySec": 6.95, "yRatio": 0.56, "radius": 20, "speed": 304, "amplitude": 18, "frequency": 2.5 }
+  ]
+}

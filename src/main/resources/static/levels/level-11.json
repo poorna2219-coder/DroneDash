@@ -1,0 +1,60 @@
+{
+  "levelNumber": 11,
+  "name": "Volcano Escape",
+  "subtitle": "Caldera Thermal Eruption",
+  "description": "Dodge superheated falling boulders and erupting lava geysers while riding rising volcanic thermal updrafts.",
+  "worldTheme": "volcano",
+  "difficulty": "HARD",
+  "targetRings": 15,
+  "parTimeMs": 36000,
+  "timeLimitMs": 60000,
+  "baseSpeed": 1.42,
+  "batteryDrainPerSec": 2.85,
+  "accentColor": "#fb923c",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "finishStyle": "volcano_vent",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": true, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "skyTop": "#1a0503",
+    "skyMid": "#431407",
+    "skyBottom": "#9a3412",
+    "horizonGlow": "#f97316",
+    "cloudTint": "rgba(251, 146, 60, 0.16)",
+    "gridColor": "rgba(251, 146, 60, 0.18)",
+    "silhouetteColor": "#1c0a09",
+    "starCount": 20
+  },
+  "mechanics": {
+    "windForceX": -22, "windForceY": 0, "gustAmplitudeX": 18, "gustAmplitudeY": 36, "gustFrequency": 1.25,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 1.0, "airDragMultiplier": 0.96, "darkVisibility": 0, "magneticPulse": 0,
+    "heatIntensity": 0.85, "oceanCurrentStrength": 0
+  },
+  "completionCondition": { "minRings": 15, "maxTimeMs": 60000, "minHealthPct": 10 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 5, "label": "Magma Shelf" },
+    { "id": "cp-2", "ringThreshold": 10, "label": "Caldera Rim" }
+  ],
+  "obstaclePlacements": [
+    { "type": "lava_geyser", "anchor": "bottom", "delaySec": 0.9, "yRatio": 0.80, "width": 54, "height": 265, "radius": 0, "speed": 265, "angularSpeed": 0, "amplitude": 0, "frequency": 0, "cycleSec": 2.4, "activeRatio": 0.45 },
+    { "type": "falling_rock", "anchor": null, "delaySec": 2.0, "yRatio": 0.15, "width": 0, "height": 0, "radius": 24, "speed": 255, "angularSpeed": 2.3, "amplitude": 95, "frequency": 0, "cycleSec": 0, "activeRatio": 0 },
+    { "type": "moving_platform", "anchor": null, "delaySec": 3.15, "yRatio": 0.46, "width": 106, "height": 22, "radius": 0, "speed": 274, "angularSpeed": 0, "amplitude": 52, "frequency": 2.1, "cycleSec": 0, "activeRatio": 0 },
+    { "type": "lava_geyser", "anchor": "bottom", "delaySec": 4.3, "yRatio": 0.80, "width": 58, "height": 280, "radius": 0, "speed": 272, "angularSpeed": 0, "amplitude": 0, "frequency": 0, "cycleSec": 2.2, "activeRatio": 0.48 },
+    { "type": "falling_rock", "anchor": null, "delaySec": 5.45, "yRatio": 0.12, "width": 0, "height": 0, "radius": 28, "speed": 268, "angularSpeed": -2.5, "amplitude": 115, "frequency": 0, "cycleSec": 0, "activeRatio": 0 },
+    { "type": "rotating_barrier", "anchor": null, "delaySec": 6.6, "yRatio": 0.52, "width": 134, "height": 14, "radius": 0, "speed": 280, "angularSpeed": 2.45, "amplitude": 0, "frequency": 0, "cycleSec": 0, "activeRatio": 0 },
+    { "type": "falling_rock", "anchor": null, "delaySec": 7.75, "yRatio": 0.18, "width": 0, "height": 0, "radius": 26, "speed": 284, "angularSpeed": 2.7, "amplitude": 105, "frequency": 0, "cycleSec": 0, "activeRatio": 0 }
+  ],
+  "collectiblePlacements": [
+    { "type": "energy_ring", "delaySec": 0.55, "yRatio": 0.40, "radius": 22, "speed": 268, "amplitude": 14, "frequency": 2.2 },
+    { "type": "coin", "delaySec": 1.45, "yRatio": 0.30, "radius": 13, "speed": 274, "amplitude": 12, "frequency": 2.6 },
+    { "type": "energy_ring", "delaySec": 2.55, "yRatio": 0.56, "radius": 22, "speed": 272, "amplitude": 14, "frequency": 2.1 },
+    { "type": "battery_pack", "delaySec": 3.7, "yRatio": 0.42, "radius": 16, "speed": 262, "amplitude": 10, "frequency": 2.0 },
+    { "type": "energy_ring", "delaySec": 4.85, "yRatio": 0.36, "radius": 22, "speed": 276, "amplitude": 16, "frequency": 2.3 },
+    { "type": "charging_station", "delaySec": 5.95, "yRatio": 0.58, "radius": 22, "speed": 248, "amplitude": 8, "frequency": 1.6 },
+    { "type": "bonus_collectible", "delaySec": 7.0, "yRatio": 0.28, "radius": 17, "speed": 282, "amplitude": 16, "frequency": 2.5 }
+  ]
+}

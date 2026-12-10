@@ -1,0 +1,60 @@
+{
+  "levelNumber": 12,
+  "name": "Ocean Storm",
+  "subtitle": "Abyssal Surge Trench",
+  "description": "Navigate dense underwater hydro-drag currents, bubbling thermal trenches, and crackling deep-sea electric nodes.",
+  "worldTheme": "ocean",
+  "difficulty": "HARD",
+  "targetRings": 16,
+  "parTimeMs": 38000,
+  "timeLimitMs": 62000,
+  "baseSpeed": 1.45,
+  "batteryDrainPerSec": 2.95,
+  "accentColor": "#2dd4bf",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "finishStyle": "abyssal_lock",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": true, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "skyTop": "#02182b",
+    "skyMid": "#064e3b",
+    "skyBottom": "#0e7490",
+    "horizonGlow": "#2dd4bf",
+    "cloudTint": "rgba(45, 212, 191, 0.14)",
+    "gridColor": "rgba(45, 212, 191, 0.16)",
+    "silhouetteColor": "#042f2e",
+    "starCount": 15
+  },
+  "mechanics": {
+    "windForceX": -28, "windForceY": 0, "gustAmplitudeX": 22, "gustAmplitudeY": 42, "gustFrequency": 1.15,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 0.68, "airDragMultiplier": 1.18, "darkVisibility": 0, "magneticPulse": 0,
+    "heatIntensity": 0, "oceanCurrentStrength": 0.82
+  },
+  "completionCondition": { "minRings": 16, "maxTimeMs": 62000, "minHealthPct": 15 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 5, "label": "Trench Buoy" },
+    { "id": "cp-2", "ringThreshold": 11, "label": "Hydro Turbine" }
+  ],
+  "obstaclePlacements": [
+    { "type": "electric_obstacle", "delaySec": 0.95, "yRatio": 0.36, "width": 116, "height": 18, "speed": 272, "angularSpeed": 0.7, "amplitude": 34, "frequency": 2.2 },
+    { "type": "rotating_barrier", "delaySec": 2.1, "yRatio": 0.62, "width": 134, "height": 14, "speed": 276, "angularSpeed": -2.35, "amplitude": 0, "frequency": 0 },
+    { "type": "electric_obstacle", "delaySec": 3.25, "yRatio": 0.50, "width": 124, "height": 18, "speed": 280, "angularSpeed": -0.85, "amplitude": 44, "frequency": 2.4 },
+    { "type": "moving_platform", "delaySec": 4.4, "yRatio": 0.32, "width": 108, "height": 22, "speed": 278, "angularSpeed": 0, "amplitude": 56, "frequency": 2.1 },
+    { "type": "electric_obstacle", "delaySec": 5.55, "yRatio": 0.66, "width": 122, "height": 18, "speed": 284, "angularSpeed": 0.9, "amplitude": 38, "frequency": 2.5 },
+    { "type": "laser_gate", "delaySec": 6.7, "yRatio": 0.50, "width": 26, "height": 185, "speed": 282, "cycleSec": 2.45, "activeRatio": 0.5 },
+    { "type": "electric_obstacle", "delaySec": 7.85, "yRatio": 0.44, "width": 128, "height": 18, "speed": 290, "angularSpeed": -1.0, "amplitude": 46, "frequency": 2.6 }
+  ],
+  "collectiblePlacements": [
+    { "type": "energy_ring", "delaySec": 0.5, "yRatio": 0.52, "radius": 22, "speed": 272, "amplitude": 16, "frequency": 2.0 },
+    { "type": "coin", "delaySec": 1.4, "yRatio": 0.28, "radius": 13, "speed": 276, "amplitude": 14, "frequency": 2.4 },
+    { "type": "energy_ring", "delaySec": 2.5, "yRatio": 0.42, "radius": 22, "speed": 276, "amplitude": 16, "frequency": 2.1 },
+    { "type": "battery_pack", "delaySec": 3.6, "yRatio": 0.66, "radius": 16, "speed": 264, "amplitude": 12, "frequency": 1.9 },
+    { "type": "energy_ring", "delaySec": 4.7, "yRatio": 0.50, "radius": 22, "speed": 280, "amplitude": 16, "frequency": 2.2 },
+    { "type": "charging_station", "delaySec": 5.8, "yRatio": 0.34, "radius": 22, "speed": 250, "amplitude": 8, "frequency": 1.6 },
+    { "type": "bonus_collectible", "delaySec": 6.9, "yRatio": 0.62, "radius": 17, "speed": 284, "amplitude": 16, "frequency": 2.5 }
+  ]
+}

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Dash — Futuristic Sky Arcade</title>
+    <link rel="icon" type="image/svg+xml" href="/images/drone-logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/screens.css">
+</head>
+<body class="fx-high">
+<!-- Persistent Atmospheric Sky, Clouds & Futuristic Backdrop -->
+<div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-gradient"></div>
+    <div class="stars-layer"></div>
+    <div class="horizon-glow"></div>
+    <div class="orbital-ring orbital-ring-lg"></div>
+    <div class="orbital-ring orbital-ring-sm"></div>
+
+    <svg class="cyber-skyline" viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="skylineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e3a6d" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#050b1d" stop-opacity="0.96"/>
+            </linearGradient>
+        </defs>
+        <path fill="url(#skylineGrad)" d="M0,220 L0,165 L48,165 L48,125 L78,125 L78,150 L124,150 L124,92 L152,70 L180,92 L180,158 L240,158 L240,110 L292,110 L292,145 L340,145 L340,78 L368,78 L368,42 L378,42 L378,78 L404,78 L404,152 L470,152 L470,118 L522,118 L522,162 L585,162 L585,88 L624,62 L662,88 L662,148 L735,148 L735,104 L790,104 L790,144 L855,144 L855,64 L886,34 L916,64 L916,156 L992,156 L992,116 L1045,116 L1045,160 L1115,160 L1115,94 L1164,94 L1164,142 L1235,142 L1235,76 L1272,50 L1308,76 L1308,154 L1382,154 L1382,122 L1440,122 L1440,220 Z"/>
+    </svg>
+
+    <div class="cloud-layer cloud-layer-back">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+    </div>
+    <div class="cloud-layer cloud-layer-front">
+        <div class="cloud cloud-4"></div>
+        <div class="cloud cloud-5"></div>
+    </div>
+
+    <div class="cyber-grid"></div>
+
+    <div class="speed-streaks">
+        <span class="streak streak-1"></span>
+        <span class="streak streak-2"></span>
+        <span class="streak streak-3"></span>
+        <span class="streak streak-4"></span>
+    </div>
+</div>
+
+<!-- Persistent App Frame -->
+<div class="page-wrapper">
+    <header class="hud-header">
+        <button class="brand-chip brand-home-trigger" type="button" data-nav="home" title="Return to Homepage">
+            <img src="/images/drone-logo.svg" alt="Drone Dash emblem" class="brand-emblem">
+            <span class="brand-tag">DRONE DASH // SKYWAY</span>
+        </button>
+
+        <div class="telemetry-strip">
+            <span class="telemetry-pill">
+                <span class="pulse-dot" id="serverDot"></span>
+                <span id="serverStatusText">LINKING TELEMETRY...</span>
+            </span>
+            <span class="telemetry-pill" id="activePilotPill">PILOT: ACEPILOT</span>
+            <span class="telemetry-pill" id="activeCircuitPill">CIRCUIT: L1 FIRST FLIGHT</span>
+            <button id="headerMuteBtn" class="telemetry-pill telemetry-btn" type="button">AUDIO: ON</button>
+        </div>
+    </header>
+
+    <main class="screen-viewport">
+        <!-- 1. HOMEPAGE SCREEN -->
+        <section id="screen-home" class="screen screen-active" data-screen="home" aria-label="Homepage">
+            <div class="hero-stage">
+                <div class="command-column">
+                    <div class="arcade-kicker">HIGH-VELOCITY SKY CIRCUIT</div>
+                    <h1 class="game-title">
+                        <span>DRONE</span>
+                        <span class="title-accent">DASH</span>
+                    </h1>
+                    <p class="hero-lead">
+                        Pilot an experimental pulse-thruster drone above neon cloudlines.
+                        Thread energy rings, evade patrol pylons, and shatter circuit speed records.
+                    </p>
+
+                    <nav class="arcade-menu" aria-label="Main Game Navigation">
+                        <button id="playGameBtn" class="arcade-btn arcade-btn-primary" type="button">
+                            <span class="btn-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                            <span class="btn-copy">
+                                <strong>Play Game</strong>
+                                <small id="playBtnSubtext">Launch L1 · First Flight</small>
+                            </span>
+                            <span class="btn-chevron" aria-hidden="true">»</span>
+                        </button>
+
+                        <div class="arcade-subgrid">
+                            <button class="arcade-btn" type="button" data-nav="levels">
+                                <span class="btn-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="7" height="7" rx="1.5"/>
+                                        <rect x="14" y="4" width="7" height="7" rx="1.5"/>
+                                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                                    </svg>
+                                </span>
+                                <span class="btn-copy">
+                                    <strong>Select Level</strong>
+                                    <small>Choose sky circuit</small>
+                                </span>
+                            </button>
+
+                            <button class="arcade-btn" type="button" data-nav="instructions">
+                                <span class="btn-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M12 16v-4M12 8h.01"/>
+                                    </svg>
+                                </span>
+                                <span class="btn-copy">
+                                    <strong>Instructions</strong>
+                                    <small>Controls &amp; flight rules</small>
+                                </span>
+                            </button>
+
+                            <button class="arcade-btn" type="button" data-nav="settings">
+                                <span class="btn-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                    </svg>
+                                </span>
+                                <span class="btn-copy">
+                                    <strong>Settings</strong>
+                                    <small>Pilot, audio &amp; visuals</small>
+                                </span>
+                            </button>
+
+                            <button class="arcade-btn" type="button" data-nav="about">
+                                <span class="btn-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.5 5.5 21l2-7.8L2 9h7z"/>
+                                    </svg>
+                                </span>
+                                <span class="btn-copy">
+                                    <strong>About</strong>
+                                    <small>Mission &amp; credits</small>
+                                </span>
+                            </button>
+                        </div>
+                    </nav>
+
+                    <div class="quick-stats-row">
+                        <div class="stat-box">
+                            <span class="stat-value" id="statCircuits">25</span>
+                            <span class="stat-label">Sky Circuits</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" id="statRuns">0</span>
+                            <span class="stat-label">Runs Logged</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">60 FPS</span>
+                            <span class="stat-label">Canvas Engine</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-column" aria-label="Animated Racing Drone Preview">
+                    <div class="holo-frame" id="droneStage">
+                        <div class="holo-corner tl"></div>
+                        <div class="holo-corner tr"></div>
+                        <div class="holo-corner bl"></div>
+                        <div class="holo-corner br"></div>
+
+                        <div class="hud-readout">
+                            <span>UNIT // VX-09 PHANTOM</span>
+                            <span>THRUST: 98.4%</span>
+                        </div>
+
+                        <div class="portal-ring" aria-hidden="true"></div>
+
+                        <canvas id="homeDroneCanvas" class="home-drone-canvas" width="460" height="290" aria-label="Animated 2D racing drone canvas preview"></canvas>
+
+                        <div class="drone-state-bar" role="group" aria-label="Drone animation states">
+                            <button class="state-chip active" type="button" data-drone-state="idle">Idle</button>
+                            <button class="state-chip" type="button" data-drone-state="flying">Flying</button>
+                            <button class="state-chip" type="button" data-drone-state="accelerating">Accelerating</button>
+                            <button class="state-chip" type="button" data-drone-state="damaged">Damaged</button>
+                        </div>
+
+                        <div class="hud-readout">
+                            <span>ALT: 4,200 M</span>
+                            <span id="droneStateReadout">STATE: IDLE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. GAME SCREEN -->
+        <section id="screen-game" class="screen" data-screen="game" aria-label="Game Arena">
+            <!-- Top Non-Blocking Tactical HUD Bar -->
+            <header class="hud-command-bar" aria-label="Flight Heads-Up Display">
+                <div class="hud-level-group">
+                    <span class="hud-badge-kicker">LEVEL</span>
+                    <div class="hud-level-row">
+                        <strong id="hudLevel">L1 · Beginner Sky</strong>
+                        <span id="hudLevelBadge" class="level-badge">EASY</span>
+                    </div>
+                </div>
+
+                <div class="hud-vitals-grid">
+                    <div class="hud-metric">
+                        <span class="hud-label">
+                            <svg class="hud-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01z"/></svg>
+                            Score
+                        </span>
+                        <strong id="hudScore" class="hud-num">0</strong>
+                    </div>
+
+                    <div class="hud-metric">
+                        <span class="hud-label">
+                            <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+                            Rings
+                        </span>
+                        <strong id="hudRings" class="hud-num">0 / 8</strong>
+                    </div>
+
+                    <div class="hud-metric">
+                        <span class="hud-label">
+                            <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            Health <span id="hudHealthText" class="hud-pct">100%</span>
+                        </span>
+                        <div class="hud-meter">
+                            <div id="hudHealthFill" class="health-fill" data-critical="false"></div>
+                        </div>
+                    </div>
+
+                    <div class="hud-metric">
+                        <span class="hud-label">
+                            <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4"/></svg>
+                            Battery <span id="hudBatteryText" class="hud-pct">100%</span>
+                        </span>
+                        <div class="hud-meter">
+                            <div id="hudBatteryFill" class="battery-fill" data-low="false" data-charging="false"></div>
+                        </div>
+                        <span id="hudBatteryWarning" class="battery-state-tag" data-state="nominal">NOMINAL</span>
+                    </div>
+
+                    <div class="hud-metric">
+                        <span class="hud-label">
+                            <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                            Time Left
+                        </span>
+                        <strong id="hudTimeRemaining" class="hud-num" data-urgent="false">40.0s</strong>
+                    </div>
+
+                    <div class="hud-metric">
+                        <span class="hud-label">Special</span>
+                        <strong id="hudAbilityState" data-status="ready">READY</strong>
+                    </div>
+                </div>
+
+                <div class="hud-actions">
+                    <button id="gameMuteBtn" class="hud-action-btn" type="button" title="Toggle Audio">
+                        <span>SFX: ON</span>
+                    </button>
+                    <button id="gamePauseBtn" class="hud-action-btn" type="button" title="Pause Flight (P)">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                        <span>Pause</span>
+                    </button>
+                    <button id="gameRestartBtn" class="hud-action-btn" type="button" title="Restart Level (R)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                        <span>Restart</span>
+                    </button>
+                    <button id="gameExitBtn" class="hud-action-btn hud-action-exit" type="button" data-nav="home" title="Return to Homepage">
+                        <span>Exit</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="game-layout">
+                <div class="stage-panel">
+                    <!-- Level Progress Strip (positioned cleanly above the Canvas) -->
+                    <div class="hud-progress-strip" aria-label="Level Progress">
+                        <div class="progress-meta">
+                            <span class="hud-label">Level Progress</span>
+                            <strong id="hudProgressText" class="hud-num">0%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div id="hudProgressFill" class="progress-fill"></div>
+                            <span id="hudProgressMarker" class="progress-marker" aria-hidden="true"></span>
+                        </div>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <canvas id="gameCanvas" width="960" height="540"></canvas>
+                    </div>
+
+                    <div id="mobileFlightPad" class="mobile-flight-pad" aria-label="Touch Flight Controls">
+                        <div class="touch-dpad-group">
+                            <button class="touch-flight-btn" type="button" data-touch-action="left" aria-label="Move Left">◀</button>
+                            <div class="touch-vertical-pair">
+                                <button class="touch-flight-btn" type="button" data-touch-action="up" aria-label="Move Upward">▲</button>
+                                <button class="touch-flight-btn" type="button" data-touch-action="down" aria-label="Move Downward">▼</button>
+                            </div>
+                            <button class="touch-flight-btn" type="button" data-touch-action="right" aria-label="Move Right">▶</button>
+                        </div>
+                        <button class="touch-flight-btn touch-flight-boost" type="button" data-touch-action="special" aria-label="Activate Special Boost">BOOST / EMP</button>
+                    </div>
+
+                    <div id="controlsLegend" class="controls-legend">
+                        <span><kbd id="legendUp">W / ↑</kbd> Up · <kbd id="legendDown">S / ↓</kbd> Down</span>
+                        <span><kbd id="legendLeft">A</kbd> Left · <kbd id="legendRight">D</kbd> Right</span>
+                        <span><kbd id="legendSpecial">Space</kbd>: Special Ability</span>
+                        <span><kbd>P</kbd> / <kbd>Esc</kbd>: Pause · <kbd>R</kbd>: Restart</span>
+                    </div>
+                </div>
+
+                <aside class="game-sidebar">
+                    <div class="glass-card">
+                        <h3>Circuit Briefing</h3>
+                        <p id="levelDescription" class="muted-copy">Loading circuit telemetry...</p>
+                        <dl class="briefing-stats">
+                            <div>
+                                <dt>Difficulty</dt>
+                                <dd id="briefingDifficulty">—</dd>
+                            </div>
+                            <div>
+                                <dt>Par Time</dt>
+                                <dd id="briefingParTime">—</dd>
+                            </div>
+                        </dl>
+                        <div id="briefingMechanics" class="mechanics-tags"></div>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-row-header">
+                            <h3>Circuit Top Runs</h3>
+                            <button id="refreshLeaderboardBtn" class="text-action-btn" type="button">Refresh</button>
+                        </div>
+                        <ol id="leaderboardList" class="leaderboard-list">
+                            <li class="muted-copy">No runs recorded yet.</li>
+                        </ol>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 3. LEVEL SELECTION SCREEN -->
+        <section id="screen-levels" class="screen" data-screen="levels" aria-label="Level Selection">
+            <div class="screen-toolbar">
+                <div class="toolbar-title">
+                    <span class="screen-kicker">MISSION DISPATCH · 25 CIRCUITS</span>
+                    <h2>Select Sky Circuit</h2>
+                </div>
+                <div class="toolbar-actions">
+                    <span id="progressionSummaryPill" class="telemetry-pill">UNLOCKED: 1 / 25 · 0 ★</span>
+                    <button id="resetProgressBtn" class="mini-btn" type="button">Reset Progress</button>
+                    <button class="mini-btn" type="button" data-nav="home">Back to Home</button>
+                    <button id="levelsPlaySelectedBtn" class="mini-btn mini-btn-primary" type="button">Play Selected</button>
+                </div>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Difficulty filter">
+                <button class="filter-chip active" type="button" data-difficulty="ALL">All (25)</button>
+                <button class="filter-chip" type="button" data-difficulty="EASY">Easy</button>
+                <button class="filter-chip" type="button" data-difficulty="MEDIUM">Medium</button>
+                <button class="filter-chip" type="button" data-difficulty="HARD">Hard</button>
+                <button class="filter-chip" type="button" data-difficulty="VERY HARD">Very Hard</button>
+            </div>
+
+            <div id="levelsGrid" class="levels-grid"></div>
+
+            <div id="achievementsPanel" class="glass-card achievements-panel" aria-label="Pilot Achievements">
+                <div class="card-row-header">
+                    <h3>Unlocked Pilot Achievements</h3>
+                    <span class="save-pill">H2 Persisted</span>
+                </div>
+                <div id="achievementsBadgeList" class="mechanics-tags">
+                    <span class="muted-copy">Complete missions to unlock achievements.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INSTRUCTIONS SCREEN -->
+        <section id="screen-instructions" class="screen" data-screen="instructions" aria-label="Instructions">
+            <div class="screen-toolbar">
+                <div class="toolbar-title">
+                    <span class="screen-kicker">FLIGHT ACADEMY</span>
+                    <h2>Instructions &amp; Controls</h2>
+                </div>
+                <div class="toolbar-actions">
+                    <button class="mini-btn" type="button" data-nav="home">Back to Home</button>
+                    <button id="instructionsPlayBtn" class="mini-btn mini-btn-primary" type="button">Launch Flight</button>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <article class="glass-card">
+                    <h3>Flight Controls</h3>
+                    <div class="controls-grid">
+                        <div class="control-item">
+                            <strong>W / Up Arrow &amp; S / Down Arrow</strong>
+                            <span>Vertical lift against gravity or rapid dive downward.</span>
+                        </div>
+                        <div class="control-item">
+                            <strong>A &amp; D Keys</strong>
+                            <span>Smooth horizontal acceleration and deceleration left/right.</span>
+                        </div>
+                        <div class="control-item">
+                            <strong>SPACEBAR (Special Ability)</strong>
+                            <span>Triggers Pulse Shield + Ring Magnet + Turbo Surge.</span>
+                        </div>
+                        <div class="control-item">
+                            <strong>P / ESC &amp; R</strong>
+                            <span>Pause flight or immediately restart the active circuit.</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-card">
+                    <h3>Obstacles, Collectibles &amp; Scoring</h3>
+                    <ul class="rule-list">
+                        <li><strong>Energy Rings &amp; Coins:</strong> Rings award <strong>+150 pts</strong> (+15% battery) toward circuit completion; Coins add <strong>+50 pts</strong>.</li>
+                        <li><strong>Battery Packs &amp; Bonus Gems:</strong> Battery Packs restore <strong>+35% battery</strong>; Bonus Gems grant <strong>+300 pts</strong>, <strong>+20% hull</strong> &amp; <strong>+20% battery</strong>.</li>
+                        <li><strong>Hazards:</strong> Watch out for <strong>Rotating Barriers</strong>, <strong>Moving Platforms</strong>, <strong>Laser Gates</strong> (+40 pts passing offline gates), and <strong>Electric Arcs</strong> (drain battery).</li>
+                        <li><strong>Star Ratings:</strong> <strong>3★</strong> for collecting all rings under Par Time, <strong>2★</strong> for 50%+ rings, <strong>1★</strong> for logged attempts.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. SETTINGS SCREEN -->
+        <section id="screen-settings" class="screen" data-screen="settings" aria-label="Settings">
+            <div class="screen-toolbar">
+                <div class="toolbar-title">
+                    <span class="screen-kicker">SYSTEM CONFIG</span>
+                    <h2>Pilot &amp; Craft Settings</h2>
+                </div>
+                <div class="toolbar-actions">
+                    <button id="settingsBackBtn" class="mini-btn" type="button">Back</button>
+                </div>
+            </div>
+
+            <form id="settingsForm" class="glass-card settings-panel">
+                <label class="setting-row">
+                    <div>
+                        <strong>Pilot Callsign</strong>
+                        <small>Displayed on HUD and saved leaderboard submissions</small>
+                    </div>
+                    <input id="settingPilotInput" type="text" maxlength="32" required>
+                </label>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Sound Effects</strong>
+                        <small>Web Audio synthesizer chimes, boost &amp; collision SFX</small>
+                    </div>
+                    <div class="setting-inline">
+                        <select id="settingAudioSelect">
+                            <option value="on">Enabled</option>
+                            <option value="off">Muted</option>
+                        </select>
+                        <button id="testAudioBtn" class="mini-btn" type="button">Test SFX</button>
+                    </div>
+                </div>
+
+                <label class="setting-row">
+                    <div>
+                        <strong>Master SFX Volume</strong>
+                        <small>Adjust game synthesizer loudness (0% – 100%)</small>
+                    </div>
+                    <div class="setting-inline">
+                        <input id="settingVolumeRange" type="range" min="0" max="100" value="85">
+                        <strong id="settingVolumeLabel">85%</strong>
+                    </div>
+                </label>
+
+                <label class="setting-row">
+                    <div>
+                        <strong>Atmospheric Sky FX</strong>
+                        <small>Toggle extra cloud parallax, orbital rings &amp; speed streaks</small>
+                    </div>
+                    <select id="settingFxSelect">
+                        <option value="high">High (Full Skyscape)</option>
+                        <option value="lite">Performance Mode</option>
+                    </select>
+                </label>
+
+                <label class="setting-row">
+                    <div>
+                        <strong>In-Flight Control Hints</strong>
+                        <small>Show keyboard legend beneath the flight canvas</small>
+                    </div>
+                    <select id="settingHintsSelect">
+                        <option value="show">Show Hints</option>
+                        <option value="hide">Hide Hints</option>
+                    </select>
+                </label>
+
+                <label class="setting-row">
+                    <div>
+                        <strong>Active Circuit</strong>
+                        <small>Default circuit loaded when clicking Play Game</small>
+                    </div>
+                    <select id="settingDefaultLevelSelect"></select>
+                </label>
+
+                <div class="setting-section-title">Configurable Flight Controls &amp; Physics</div>
+
+                <div class="keybind-grid">
+                    <div class="keybind-item">
+                        <span>Move Upward</span>
+                        <button class="rebind-btn" type="button" data-rebind="up">W</button>
+                    </div>
+                    <div class="keybind-item">
+                        <span>Move Downward</span>
+                        <button class="rebind-btn" type="button" data-rebind="down">S</button>
+                    </div>
+                    <div class="keybind-item">
+                        <span>Move Left</span>
+                        <button class="rebind-btn" type="button" data-rebind="left">A</button>
+                    </div>
+                    <div class="keybind-item">
+                        <span>Move Right</span>
+                        <button class="rebind-btn" type="button" data-rebind="right">D</button>
+                    </div>
+                    <div class="keybind-item">
+                        <span>Special Ability</span>
+                        <button class="rebind-btn" type="button" data-rebind="special">SPACE</button>
+                    </div>
+                </div>
+
+                <label class="setting-row">
+                    <div>
+                        <strong>Up / Down Arrow Keys</strong>
+                        <small>Allow Up/Down arrows alongside primary vertical bindings</small>
+                    </div>
+                    <select id="settingUpDownArrowsSelect">
+                        <option value="on">Enabled (W/↑ and S/↓)</option>
+                        <option value="off">Primary Keys Only</option>
+                    </select>
+                </label>
+
+                <label class="setting-row">
+                    <div>
+                        <strong>Left / Right Arrow Keys</strong>
+                        <small>Optional horizontal arrow support alongside A and D</small>
+                    </div>
+                    <select id="settingLeftRightArrowsSelect">
+                        <option value="off">A / D Only (Default)</option>
+                        <option value="on">Enabled (A/← and D/→)</option>
+                    </select>
+                </label>
+
+                <label class="setting-row">
+                    <div>
+                        <strong>Flight Responsiveness</strong>
+                        <small>Controls thruster acceleration and air-drag deceleration</small>
+                    </div>
+                    <select id="settingResponsivenessSelect">
+                        <option value="precision">Precision (Gentle)</option>
+                        <option value="balanced">Balanced (Default)</option>
+                        <option value="turbo">Turbo (High Agility)</option>
+                    </select>
+                </label>
+
+                <label class="setting-row">
+                    <div>
+                        <strong>Gravity Simulation</strong>
+                        <small>Downward gravitational pull when not thrusting upward</small>
+                    </div>
+                    <select id="settingGravitySelect">
+                        <option value="standard">Standard Gravity</option>
+                        <option value="low">Low Gravity</option>
+                        <option value="off">Zero-G Hover</option>
+                    </select>
+                </label>
+
+                <div class="settings-footer">
+                    <span id="settingsFeedback" class="feedback-text" aria-live="polite"></span>
+                    <div class="toolbar-actions">
+                        <button id="resetSettingsBtn" class="mini-btn" type="button">Reset Defaults</button>
+                        <button class="mini-btn mini-btn-primary" type="submit">Save Preferences</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- 6. ABOUT SCREEN -->
+        <section id="screen-about" class="screen" data-screen="about" aria-label="About Drone Dash">
+            <div class="screen-toolbar">
+                <div class="toolbar-title">
+                    <span class="screen-kicker">PROJECT INTEL</span>
+                    <h2>About Drone Dash</h2>
+                </div>
+                <div class="toolbar-actions">
+                    <button class="mini-btn" type="button" data-nav="home">Back to Home</button>
+                    <button class="mini-btn" type="button" data-nav="levels">Browse Circuits</button>
+                    <button id="aboutPlayBtn" class="mini-btn mini-btn-primary" type="button">Play Game</button>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <article class="glass-card">
+                    <h3>Mission Overview</h3>
+                    <p class="about-copy">
+                        <strong>Drone Dash</strong> is a futuristic sky-circuit arcade game built from the ground up
+                        for modern browsers. Powered by a <strong>Java 21 &amp; Spring Boot</strong> REST backend
+                        with persistent H2 leaderboard scoring and a smooth <strong>HTML5 Canvas</strong> flight engine.
+                    </p>
+                    <div class="tech-pills">
+                        <span class="tech-pill">Java 21</span>
+                        <span class="tech-pill">Spring Boot 3.4</span>
+                        <span class="tech-pill">Spring Data JPA</span>
+                        <span class="tech-pill">H2 Database</span>
+                        <span class="tech-pill">HTML5 Canvas</span>
+                        <span class="tech-pill">CSS3 Animations</span>
+                        <span class="tech-pill">ES6 Modules</span>
+                    </div>
+                </article>
+
+                <article class="glass-card">
+                    <div class="card-row-header">
+                        <h3>Live Backend Telemetry</h3>
+                        <button id="refreshAboutBtn" class="text-action-btn" type="button">Refresh</button>
+                    </div>
+                    <dl class="telemetry-grid">
+                        <div>
+                            <dt>Server Status</dt>
+                            <dd id="aboutServerStatus">ONLINE</dd>
+                        </div>
+                        <div>
+                            <dt>Circuits Loaded</dt>
+                            <dd id="aboutTotalLevels">25</dd>
+                        </div>
+                        <div>
+                            <dt>Runs Recorded</dt>
+                            <dd id="aboutTotalRuns">0</dd>
+                        </div>
+                        <div>
+                            <dt>Server Clock</dt>
+                            <dd id="aboutServerTime">—</dd>
+                        </div>
+                    </dl>
+                </article>
+            </div>
+        </section>
+
+        <!-- 7. PAUSE SCREEN -->
+        <section id="screen-pause" class="screen screen-centered" data-screen="pause" aria-label="Pause Menu">
+            <div class="glass-card center-modal-card">
+                <span class="screen-kicker">FLIGHT SUSPENDED</span>
+                <h2>Systems Paused</h2>
+                <p id="pauseCircuitLabel" class="muted-copy">L1 · Beginner Sky</p>
+
+                <div class="snapshot-grid">
+                    <div><span>Score</span><strong id="pauseScore">0</strong></div>
+                    <div><span>Rings</span><strong id="pauseRings">0 / 8</strong></div>
+                    <div><span>Battery</span><strong id="pauseBattery">100%</strong></div>
+                    <div><span>Time</span><strong id="pauseTime">0.0s</strong></div>
+                </div>
+
+                <div class="vertical-actions">
+                    <button id="pauseResumeBtn" class="arcade-btn arcade-btn-primary" type="button">
+                        <span class="btn-copy"><strong>Resume Flight</strong><small>Return to active airspace</small></span>
+                    </button>
+                    <button id="pauseCheckpointBtn" class="arcade-btn hidden" type="button">
+                        <span class="btn-copy"><strong>Continue from Checkpoint</strong><small id="pauseCheckpointLabel">Restore last checkpoint</small></span>
+                    </button>
+                    <button id="pauseRestartBtn" class="arcade-btn" type="button">
+                        <span class="btn-copy"><strong>Restart Circuit</strong><small>Reset score &amp; timer</small></span>
+                    </button>
+                    <button id="pauseSettingsBtn" class="arcade-btn" type="button">
+                        <span class="btn-copy"><strong>Settings</strong><small>Adjust audio or visuals</small></span>
+                    </button>
+                    <button id="pauseLevelsBtn" class="arcade-btn" type="button">
+                        <span class="btn-copy"><strong>Select Level</strong><small>Switch to another circuit</small></span>
+                    </button>
+                    <button id="pauseQuitBtn" class="arcade-btn" type="button">
+                        <span class="btn-copy"><strong>Quit to Homepage</strong><small>Abort current run</small></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. LEVEL COMPLETION / GAME-OVER SCREEN -->
+        <section id="screen-gameover" class="screen screen-centered" data-screen="gameover" aria-label="Level Completion and Game Over Summary">
+            <div id="gameoverCard" class="glass-card gameover-card">
+                <span id="gameoverBadge" class="screen-kicker">RUN COMPLETE</span>
+                <h2 id="gameoverTitle">Level Complete!</h2>
+                <div id="gameoverStars" class="star-row" aria-label="Star rating">★★★</div>
+                <p id="gameoverMessage" class="muted-copy">Telemetry synced with leaderboard.</p>
+
+                <div class="snapshot-grid">
+                    <div><span>Final Score</span><strong id="gameoverScore">0</strong></div>
+                    <div><span>Rings</span><strong id="gameoverRings">0 / 8</strong></div>
+                    <div><span>Flight Time</span><strong id="gameoverTime">0.0s</strong></div>
+                    <div><span>Circuit</span><strong id="gameoverLevel">L1</strong></div>
+                </div>
+
+                <div id="gameoverFinalePanel" class="finale-victory-panel hidden" aria-label="Campaign Final Victory Rewards and Completion Statistics">
+                    <div class="finale-trophy-row">
+                        <span class="finale-crown-badge">★ SKY SOVEREIGN CHAMPION ★</span>
+                    </div>
+                    <p id="gameoverCongrats" class="finale-congrats-copy">
+                        Congratulations, Ace Pilot! You conquered all 25 Drone Dash circuits and defeated the Sky Sovereign Sentinel!
+                    </p>
+                    <div class="finale-rewards-row">
+                        <span class="finale-reward-pill">Reward: Sovereign Gold Drone Aura</span>
+                        <span class="finale-reward-pill">Emblem: All-Circuit Crown</span>
+                        <span class="finale-reward-pill">Title: Master Sky Ace</span>
+                    </div>
+                    <div class="snapshot-grid finale-stats-grid">
+                        <div><span>Missions Cleared</span><strong id="finaleCompletedCount">25 / 25</strong></div>
+                        <div><span>Total Stars</span><strong id="finaleTotalStars">0 / 75</strong></div>
+                        <div><span>Campaign Score</span><strong id="finaleTotalScore">0</strong></div>
+                        <div><span>Clear Rate</span><strong id="finaleClearRate">100%</strong></div>
+                    </div>
+                </div>
+
+                <div class="gameover-leaderboard">
+                    <div class="card-row-header">
+                        <h3>Circuit Leaderboard</h3>
+                        <span id="gameoverSaveStatus" class="save-pill">Saving...</span>
+                    </div>
+                    <ol id="gameoverLeaderboardList" class="leaderboard-list"></ol>
+                </div>
+
+                <div class="gameover-actions">
+                    <button id="gameoverCheckpointBtn" class="mini-btn hidden" type="button">Continue Checkpoint</button>
+                    <button id="gameoverRetryBtn" class="mini-btn mini-btn-primary" type="button">Fly Again</button>
+                    <button id="gameoverNextBtn" class="mini-btn" type="button">Next Circuit</button>
+                    <button class="mini-btn" type="button" data-nav="levels">Select Level</button>
+                    <button class="mini-btn" type="button" data-nav="home">Back to Home</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

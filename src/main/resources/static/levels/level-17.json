@@ -1,0 +1,61 @@
+{
+  "levelNumber": 17,
+  "name": "Haunted Sky",
+  "subtitle": "Spectral Fog Sanctuary",
+  "description": "Navigate eerie moonlit mist where platforms flicker and vanish while spectral phantoms haunt every lane.",
+  "worldTheme": "haunted",
+  "difficulty": "EXPERT",
+  "targetRings": 18,
+  "parTimeMs": 39000,
+  "timeLimitMs": 62000,
+  "baseSpeed": 1.58,
+  "batteryDrainPerSec": 3.30,
+  "accentColor": "#a78bfa",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "finishStyle": "spectral_arch",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "lightningValley": false, "hauntedSky": true, "timeWarp": false, "magneticStorm": false, "dragonsFlight": false,
+    "skyTop": "#0b041c",
+    "skyMid": "#1e1b4b",
+    "skyBottom": "#3b0764",
+    "horizonGlow": "#a78bfa",
+    "cloudTint": "rgba(196, 181, 253, 0.16)",
+    "gridColor": "rgba(167, 139, 250, 0.18)",
+    "silhouetteColor": "#090418",
+    "starCount": 95
+  },
+  "mechanics": {
+    "windForceX": -24, "windForceY": 0, "gustAmplitudeX": 20, "gustAmplitudeY": 38, "gustFrequency": 1.25,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 0.94, "airDragMultiplier": 0.92, "darkVisibility": 0.48, "magneticPulse": 0,
+    "heatIntensity": 0, "oceanCurrentStrength": 0, "lightningIntensity": 0
+  },
+  "completionCondition": { "minRings": 18, "maxTimeMs": 62000, "minHealthPct": 35 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 6, "label": "Wraith Fog" },
+    { "id": "cp-2", "ringThreshold": 12, "label": "Moonlight Crypt" }
+  ],
+  "obstaclePlacements": [
+    { "type": "disappearing_platform", "delaySec": 0.85, "yRatio": 0.36, "width": 122, "height": 24, "speed": 284, "cycleSec": 2.4, "activeRatio": 0.52, "amplitude": 26, "frequency": 1.8 },
+    { "type": "phantom_obstacle", "delaySec": 1.95, "yRatio": 0.56, "radius": 28, "speed": 290, "amplitude": 64, "frequency": 2.4 },
+    { "type": "disappearing_platform", "delaySec": 3.05, "yRatio": 0.66, "width": 126, "height": 24, "speed": 292, "cycleSec": 2.2, "activeRatio": 0.50, "amplitude": 30, "frequency": 1.9 },
+    { "type": "phantom_obstacle", "delaySec": 4.15, "yRatio": 0.38, "radius": 30, "speed": 296, "amplitude": 70, "frequency": 2.5 },
+    { "type": "moving_platform", "delaySec": 5.25, "yRatio": 0.50, "width": 114, "height": 22, "speed": 294, "amplitude": 56, "frequency": 2.2 },
+    { "type": "disappearing_platform", "delaySec": 6.35, "yRatio": 0.42, "width": 130, "height": 24, "speed": 298, "cycleSec": 2.1, "activeRatio": 0.54, "amplitude": 28, "frequency": 2.0 },
+    { "type": "phantom_obstacle", "delaySec": 7.45, "yRatio": 0.54, "radius": 32, "speed": 304, "amplitude": 72, "frequency": 2.6 }
+  ],
+  "collectiblePlacements": [
+    { "type": "energy_ring", "delaySec": 0.45, "yRatio": 0.48, "radius": 22, "speed": 284, "amplitude": 14, "frequency": 2.1 },
+    { "type": "hidden_energy", "delaySec": 1.35, "yRatio": 0.28, "radius": 18, "speed": 288, "amplitude": 12, "frequency": 2.4 },
+    { "type": "energy_crystal", "delaySec": 2.4, "yRatio": 0.62, "radius": 20, "speed": 290, "amplitude": 16, "frequency": 2.2 },
+    { "type": "battery_pack", "delaySec": 3.5, "yRatio": 0.40, "radius": 16, "speed": 276, "amplitude": 12, "frequency": 2.0 },
+    { "type": "hidden_energy", "delaySec": 4.6, "yRatio": 0.68, "radius": 18, "speed": 294, "amplitude": 14, "frequency": 2.5 },
+    { "type": "charging_station", "delaySec": 5.7, "yRatio": 0.50, "radius": 22, "speed": 256, "amplitude": 8, "frequency": 1.6 },
+    { "type": "energy_ring", "delaySec": 6.8, "yRatio": 0.34, "radius": 22, "speed": 298, "amplitude": 16, "frequency": 2.3 }
+  ]
+}

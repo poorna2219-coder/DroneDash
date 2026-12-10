@@ -1,0 +1,63 @@
+{
+  "levelNumber": 24,
+  "name": "Ultimate Drone Arena",
+  "subtitle": "Grand Gauntlet Colosseum",
+  "description": "Survive the ultimate proving arena uniting magnetic fields, electric barriers, disappearing platforms, and falling meteors at relentless tempo.",
+  "worldTheme": "arena",
+  "difficulty": "VERY HARD",
+  "targetRings": 24,
+  "parTimeMs": 45000,
+  "timeLimitMs": 70000,
+  "baseSpeed": 1.75,
+  "batteryDrainPerSec": 3.68,
+  "accentColor": "#fb7185",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "progressiveTempo": true,
+  "finishStyle": "arena_championship",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "lightningValley": false, "hauntedSky": false, "timeWarp": false, "magneticStorm": false, "dragonsFlight": false,
+    "crystalKingdom": false, "cyberpunkMetropolis": false, "blackHoleEscape": false, "ultimateArena": true, "finalSkyMission": false,
+    "skyTop": "#0f0518",
+    "skyMid": "#28092b",
+    "skyBottom": "#111827",
+    "horizonGlow": "#fb7185",
+    "cloudTint": "rgba(251, 113, 133, 0.16)",
+    "gridColor": "rgba(251, 113, 133, 0.24)",
+    "silhouetteColor": "#111827",
+    "starCount": 60
+  },
+  "mechanics": {
+    "windForceX": -36, "windForceY": 0, "gustAmplitudeX": 28, "gustAmplitudeY": 44, "gustFrequency": 1.55,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 1.05, "airDragMultiplier": 0.94, "darkVisibility": 0.15, "magneticPulse": 0.55,
+    "heatIntensity": 0.3, "oceanCurrentStrength": 0, "lightningIntensity": 0.45
+  },
+  "completionCondition": { "minRings": 24, "maxTimeMs": 70000, "minHealthPct": 50 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 8, "label": "Gladiator Gate" },
+    { "id": "cp-2", "ringThreshold": 16, "label": "Champion Core" }
+  ],
+  "obstaclePlacements": [
+    { "type": "magnetic_zone", "anchor": "repel", "delaySec": 0.8, "yRatio": 0.44, "radius": 180, "speed": 292, "amplitude": 32, "frequency": 1.6 },
+    { "type": "timed_electric_barrier", "delaySec": 1.85, "yRatio": 0.50, "width": 26, "height": 235, "speed": 300, "cycleSec": 2.0, "activeRatio": 0.46 },
+    { "type": "security_barrier", "delaySec": 2.9, "yRatio": 0.34, "width": 148, "height": 16, "speed": 304, "angularSpeed": -2.85, "amplitude": 40, "frequency": 1.95 },
+    { "type": "disappearing_platform", "delaySec": 3.95, "yRatio": 0.64, "width": 124, "height": 24, "speed": 302, "cycleSec": 2.1, "activeRatio": 0.52, "amplitude": 32, "frequency": 2.0 },
+    { "type": "falling_rock", "delaySec": 5.0, "yRatio": 0.14, "radius": 28, "speed": 298, "angularSpeed": 2.7, "amplitude": 115 },
+    { "type": "laser_gate", "delaySec": 6.05, "yRatio": 0.50, "width": 26, "height": 200, "speed": 308, "cycleSec": 1.9, "activeRatio": 0.54 },
+    { "type": "reflective_barrier", "delaySec": 7.1, "yRatio": 0.56, "width": 144, "height": 16, "speed": 312, "angularSpeed": 2.95, "amplitude": 46, "frequency": 2.2 }
+  ],
+  "collectiblePlacements": [
+    { "type": "magnetic_orb", "delaySec": 0.45, "yRatio": 0.46, "radius": 20, "speed": 296, "amplitude": 18, "frequency": 2.3 },
+    { "type": "dragon_relic", "delaySec": 1.4, "yRatio": 0.30, "radius": 20, "speed": 300, "amplitude": 16, "frequency": 2.4 },
+    { "type": "battery_pack", "delaySec": 2.45, "yRatio": 0.64, "radius": 16, "speed": 286, "amplitude": 12, "frequency": 2.0 },
+    { "type": "coin", "delaySec": 3.5, "yRatio": 0.48, "radius": 13, "speed": 304, "amplitude": 14, "frequency": 2.8 },
+    { "type": "charging_station", "delaySec": 4.6, "yRatio": 0.52, "radius": 22, "speed": 264, "amplitude": 8, "frequency": 1.6 },
+    { "type": "bonus_collectible", "delaySec": 5.65, "yRatio": 0.28, "radius": 17, "speed": 308, "amplitude": 18, "frequency": 2.6 },
+    { "type": "magnetic_orb", "delaySec": 6.7, "yRatio": 0.58, "radius": 20, "speed": 308, "amplitude": 18, "frequency": 2.4 }
+  ]
+}

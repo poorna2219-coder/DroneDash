@@ -1,0 +1,284 @@
+{
+    "levelNumber": 1,
+    "name": "Beginner Sky",
+    "worldTheme": "azure",
+    "difficulty": "EASY",
+    "targetRings": 8,
+    "parTimeMs": 26000,
+    "timeLimitMs": 48000,
+    "baseSpeed": 0.92,
+    "batteryDrainPerSec": 1.75,
+    "accentColor": "#38bdf8",
+    "description": "Soar through bright blue skies and drifting clouds! Master basic controls, follow easy flight paths, reach checkpoints, and cross the finish line.",
+    "showFlightPath": true,
+    "hasFinishLine": true,
+    "background": {
+        "daySky": true,
+        "skyTop": "#0284c7",
+        "skyMid": "#38bdf8",
+        "skyBottom": "#bae6fd",
+        "horizonGlow": "#fef08a",
+        "cloudTint": "rgba(255, 255, 255, 0.90)",
+        "gridColor": "rgba(2, 132, 199, 0.18)",
+        "silhouetteColor": "#0369a1",
+        "starCount": 0
+    },
+    "mechanics": {
+        "windForceX": 0,
+        "windForceY": 0,
+        "gravityMultiplier": 1,
+        "airDragMultiplier": 1,
+        "darkVisibility": 0,
+        "magneticPulse": 0
+    },
+    "completionCondition": {
+        "minRings": 8,
+        "maxTimeMs": 48000,
+        "minHealthPct": 1
+    },
+    "checkpoints": [
+        {
+            "id": "cp-1",
+            "ringThreshold": 3,
+            "label": "Cloud Gate 1"
+        },
+        {
+            "id": "cp-2",
+            "ringThreshold": 6,
+            "label": "Sunlit Crest"
+        }
+    ],
+    "tutorialSteps": [
+        {
+            "id": "controls-vertical",
+            "order": 1,
+            "title": "Step 1 · Altitude Control",
+            "instruction": "Hold W or Up Arrow to climb higher, and S or Down Arrow to dive.",
+            "keysHint": "W / ↑  ·  S / ↓",
+            "triggerTimeSec": 0,
+            "minRingsRequired": 0
+        },
+        {
+            "id": "controls-horizontal",
+            "order": 2,
+            "title": "Step 2 · Horizontal Glide",
+            "instruction": "Use A and D to adjust your position and follow the sky guide path.",
+            "keysHint": "A  ·  D",
+            "triggerTimeSec": 2.8,
+            "minRingsRequired": 0
+        },
+        {
+            "id": "collect-rings",
+            "order": 3,
+            "title": "Step 3 · Rings & Checkpoints",
+            "instruction": "Fly through glowing Energy Rings! Reach 3 rings to unlock your first checkpoint.",
+            "keysHint": "ENERGY RINGS",
+            "triggerTimeSec": 5.2,
+            "minRingsRequired": 1
+        },
+        {
+            "id": "battery-ability",
+            "order": 4,
+            "title": "Step 4 · Battery & Turbo Shield",
+            "instruction": "Collect Battery Packs to recharge energy, or press SPACE for Shield + Turbo!",
+            "keysHint": "SPACE",
+            "triggerTimeSec": 8.0,
+            "minRingsRequired": 3
+        },
+        {
+            "id": "finish-gate",
+            "order": 5,
+            "title": "Step 5 · Reach the Finish Line",
+            "instruction": "Collect all 8 Energy Rings to open the checkered Finish Line gate!",
+            "keysHint": "FINISH GATE",
+            "triggerTimeSec": 10.5,
+            "minRingsRequired": 6
+        }
+    ],
+    "obstaclePlacements": [
+        {
+            "type": "moving_platform",
+            "delaySec": 2.25,
+            "yRatio": 0.69,
+            "width": 112,
+            "height": 22,
+            "radius": 0,
+            "speed": 195,
+            "angularSpeed": 0,
+            "amplitude": 26,
+            "frequency": 1.45,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "rotating_barrier",
+            "delaySec": 4.15,
+            "yRatio": 0.35,
+            "width": 108,
+            "height": 12,
+            "radius": 0,
+            "speed": 198,
+            "angularSpeed": -1.15,
+            "amplitude": 0,
+            "frequency": 0,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "moving_platform",
+            "delaySec": 5.85,
+            "yRatio": 0.33,
+            "width": 112,
+            "height": 22,
+            "radius": 0,
+            "speed": 195,
+            "angularSpeed": 0,
+            "amplitude": 28,
+            "frequency": 1.4,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "laser_gate",
+            "delaySec": 7.55,
+            "yRatio": 0.5,
+            "width": 26,
+            "height": 218,
+            "radius": 0,
+            "speed": 196,
+            "angularSpeed": 0,
+            "amplitude": 0,
+            "frequency": 0,
+            "cycleSec": 3.2,
+            "activeRatio": 0.32
+        }
+    ],
+    "collectiblePlacements": [
+        {
+            "type": "energy_ring",
+            "delaySec": 0.45,
+            "yRatio": 0.44,
+            "width": 0,
+            "height": 0,
+            "radius": 24,
+            "speed": 195,
+            "angularSpeed": 0,
+            "amplitude": 8,
+            "frequency": 2.4,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "coin",
+            "delaySec": 1.05,
+            "yRatio": 0.36,
+            "width": 0,
+            "height": 0,
+            "radius": 13,
+            "speed": 195,
+            "angularSpeed": 0,
+            "amplitude": 8,
+            "frequency": 2.4,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "energy_ring",
+            "delaySec": 1.55,
+            "yRatio": 0.34,
+            "width": 0,
+            "height": 0,
+            "radius": 24,
+            "speed": 195,
+            "angularSpeed": 0,
+            "amplitude": 8,
+            "frequency": 2.4,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "energy_ring",
+            "delaySec": 2.45,
+            "yRatio": 0.36,
+            "width": 0,
+            "height": 0,
+            "radius": 24,
+            "speed": 195,
+            "angularSpeed": 0,
+            "amplitude": 8,
+            "frequency": 2.4,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "battery_pack",
+            "delaySec": 3.25,
+            "yRatio": 0.42,
+            "width": 0,
+            "height": 0,
+            "radius": 17,
+            "speed": 192,
+            "angularSpeed": 0,
+            "amplitude": 8,
+            "frequency": 2.4,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "energy_ring",
+            "delaySec": 4.95,
+            "yRatio": 0.64,
+            "width": 0,
+            "height": 0,
+            "radius": 24,
+            "speed": 195,
+            "angularSpeed": 0,
+            "amplitude": 8,
+            "frequency": 2.4,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "charging_station",
+            "delaySec": 5.95,
+            "yRatio": 0.66,
+            "width": 0,
+            "height": 0,
+            "radius": 48,
+            "speed": 184,
+            "angularSpeed": 0,
+            "amplitude": 6,
+            "frequency": 2.0,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "energy_ring",
+            "delaySec": 6.85,
+            "yRatio": 0.52,
+            "width": 0,
+            "height": 0,
+            "radius": 24,
+            "speed": 195,
+            "angularSpeed": 0,
+            "amplitude": 8,
+            "frequency": 2.4,
+            "cycleSec": 0,
+            "activeRatio": 0
+        },
+        {
+            "type": "battery_pack",
+            "delaySec": 8.0,
+            "yRatio": 0.40,
+            "width": 0,
+            "height": 0,
+            "radius": 17,
+            "speed": 192,
+            "angularSpeed": 0,
+            "amplitude": 8,
+            "frequency": 2.4,
+            "cycleSec": 0,
+            "activeRatio": 0
+        }
+    ]
+}

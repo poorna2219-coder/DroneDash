@@ -1,0 +1,61 @@
+{
+  "levelNumber": 16,
+  "name": "Lightning Valley",
+  "subtitle": "High-Voltage Storm Gorge",
+  "description": "Navigate jagged lightning-lashed valleys packed with timed electrical barriers, high-voltage arcs, and surging canyon winds.",
+  "worldTheme": "lightning",
+  "difficulty": "EXPERT",
+  "targetRings": 17,
+  "parTimeMs": 37000,
+  "timeLimitMs": 60000,
+  "baseSpeed": 1.56,
+  "batteryDrainPerSec": 3.25,
+  "accentColor": "#38bdf8",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "finishStyle": "lightning_pylon",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "lightningValley": true, "hauntedSky": false, "timeWarp": false, "magneticStorm": false, "dragonsFlight": false,
+    "skyTop": "#03071e",
+    "skyMid": "#0f172a",
+    "skyBottom": "#1e3a8a",
+    "horizonGlow": "#7dd3fc",
+    "cloudTint": "rgba(186, 230, 253, 0.16)",
+    "gridColor": "rgba(56, 189, 248, 0.20)",
+    "silhouetteColor": "#090d1f",
+    "starCount": 30
+  },
+  "mechanics": {
+    "windForceX": -38, "windForceY": 0, "gustAmplitudeX": 26, "gustAmplitudeY": 54, "gustFrequency": 1.45,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 1.04, "airDragMultiplier": 0.96, "darkVisibility": 0.12, "magneticPulse": 0,
+    "heatIntensity": 0, "oceanCurrentStrength": 0, "lightningIntensity": 0.88
+  },
+  "completionCondition": { "minRings": 17, "maxTimeMs": 60000, "minHealthPct": 32 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 6, "label": "Thunder Ridge" },
+    { "id": "cp-2", "ringThreshold": 12, "label": "Tesla Gorge" }
+  ],
+  "obstaclePlacements": [
+    { "type": "timed_electric_barrier", "delaySec": 0.85, "yRatio": 0.50, "width": 24, "height": 230, "speed": 286, "cycleSec": 2.3, "activeRatio": 0.44 },
+    { "type": "electric_obstacle", "delaySec": 1.9, "yRatio": 0.34, "width": 122, "height": 18, "speed": 292, "angularSpeed": 0.9, "amplitude": 44, "frequency": 2.4 },
+    { "type": "rotating_barrier", "delaySec": 2.95, "yRatio": 0.64, "width": 144, "height": 14, "speed": 294, "angularSpeed": -2.7 },
+    { "type": "timed_electric_barrier", "delaySec": 4.0, "yRatio": 0.46, "width": 26, "height": 250, "speed": 296, "cycleSec": 2.1, "activeRatio": 0.46 },
+    { "type": "electric_obstacle", "delaySec": 5.05, "yRatio": 0.68, "width": 126, "height": 18, "speed": 300, "angularSpeed": -1.1, "amplitude": 46, "frequency": 2.55 },
+    { "type": "laser_gate", "delaySec": 6.1, "yRatio": 0.50, "width": 26, "height": 190, "speed": 298, "cycleSec": 2.2, "activeRatio": 0.50 },
+    { "type": "timed_electric_barrier", "delaySec": 7.15, "yRatio": 0.52, "width": 26, "height": 260, "speed": 304, "cycleSec": 2.0, "activeRatio": 0.48 }
+  ],
+  "collectiblePlacements": [
+    { "type": "energy_crystal", "delaySec": 0.45, "yRatio": 0.38, "radius": 20, "speed": 286, "amplitude": 16, "frequency": 2.3 },
+    { "type": "battery_pack", "delaySec": 1.35, "yRatio": 0.64, "radius": 16, "speed": 276, "amplitude": 12, "frequency": 2.1 },
+    { "type": "energy_ring", "delaySec": 2.35, "yRatio": 0.46, "radius": 22, "speed": 290, "amplitude": 14, "frequency": 2.2 },
+    { "type": "bonus_collectible", "delaySec": 3.45, "yRatio": 0.30, "radius": 17, "speed": 296, "amplitude": 18, "frequency": 2.6 },
+    { "type": "energy_crystal", "delaySec": 4.55, "yRatio": 0.58, "radius": 20, "speed": 294, "amplitude": 16, "frequency": 2.4 },
+    { "type": "charging_station", "delaySec": 5.65, "yRatio": 0.44, "radius": 22, "speed": 258, "amplitude": 8, "frequency": 1.6 },
+    { "type": "coin", "delaySec": 6.65, "yRatio": 0.68, "radius": 13, "speed": 298, "amplitude": 14, "frequency": 2.8 }
+  ]
+}

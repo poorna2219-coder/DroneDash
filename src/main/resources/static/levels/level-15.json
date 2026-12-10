@@ -1,0 +1,62 @@
+{
+  "levelNumber": 15,
+  "name": "Sky Fortress",
+  "subtitle": "Citadel Perimeter Breach",
+  "description": "Infiltrate a high-altitude aerial citadel packed with hovering platforms, rotating security barriers, timed blast gates, and escalating defense tempo.",
+  "worldTheme": "fortress",
+  "difficulty": "VERY HARD",
+  "targetRings": 20,
+  "parTimeMs": 43000,
+  "timeLimitMs": 66000,
+  "baseSpeed": 1.54,
+  "batteryDrainPerSec": 3.25,
+  "accentColor": "#facc15",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "progressiveTempo": true,
+  "finishStyle": "citadel_beacon",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": true,
+    "skyTop": "#0c1e3e",
+    "skyMid": "#1e3a8a",
+    "skyBottom": "#475569",
+    "horizonGlow": "#facc15",
+    "cloudTint": "rgba(241, 245, 249, 0.24)",
+    "gridColor": "rgba(250, 204, 21, 0.22)",
+    "silhouetteColor": "#1e293b",
+    "starCount": 35
+  },
+  "mechanics": {
+    "windForceX": -32, "windForceY": 0, "gustAmplitudeX": 24, "gustAmplitudeY": 34, "gustFrequency": 1.35,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 1.06, "airDragMultiplier": 0.95, "darkVisibility": 0, "magneticPulse": 0,
+    "heatIntensity": 0, "oceanCurrentStrength": 0
+  },
+  "completionCondition": { "minRings": 20, "maxTimeMs": 66000, "minHealthPct": 30 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 7, "label": "Outer Bastion" },
+    { "id": "cp-2", "ringThreshold": 14, "label": "Throne Keep" }
+  ],
+  "obstaclePlacements": [
+    { "type": "moving_platform", "delaySec": 0.85, "yRatio": 0.34, "width": 116, "height": 22, "speed": 286, "amplitude": 52, "frequency": 2.2 },
+    { "type": "security_barrier", "delaySec": 1.95, "yRatio": 0.56, "width": 142, "height": 16, "speed": 290, "angularSpeed": 2.4, "amplitude": 36, "frequency": 1.75 },
+    { "type": "moving_gate", "delaySec": 3.05, "yRatio": 0.50, "width": 44, "height": 162, "speed": 286, "cycleSec": 2.4, "activeRatio": 0.45 },
+    { "type": "moving_platform", "delaySec": 4.15, "yRatio": 0.68, "width": 120, "height": 22, "speed": 292, "amplitude": 58, "frequency": 2.3 },
+    { "type": "security_barrier", "delaySec": 5.25, "yRatio": 0.38, "width": 148, "height": 16, "speed": 296, "angularSpeed": -2.6, "amplitude": 40, "frequency": 1.85 },
+    { "type": "moving_gate", "delaySec": 6.35, "yRatio": 0.48, "width": 46, "height": 156, "speed": 294, "cycleSec": 2.2, "activeRatio": 0.48 },
+    { "type": "rotating_barrier", "delaySec": 7.45, "yRatio": 0.58, "width": 144, "height": 14, "speed": 298, "angularSpeed": 2.75 },
+    { "type": "moving_platform", "delaySec": 8.55, "yRatio": 0.30, "width": 118, "height": 22, "speed": 302, "amplitude": 64, "frequency": 2.45 }
+  ],
+  "collectiblePlacements": [
+    { "type": "energy_ring", "delaySec": 0.5, "yRatio": 0.46, "radius": 22, "speed": 286, "amplitude": 14, "frequency": 2.3 },
+    { "type": "coin", "delaySec": 1.4, "yRatio": 0.66, "radius": 13, "speed": 290, "amplitude": 12, "frequency": 2.8 },
+    { "type": "energy_ring", "delaySec": 2.5, "yRatio": 0.36, "radius": 22, "speed": 288, "amplitude": 14, "frequency": 2.2 },
+    { "type": "battery_pack", "delaySec": 3.6, "yRatio": 0.52, "radius": 16, "speed": 276, "amplitude": 10, "frequency": 2.0 },
+    { "type": "energy_ring", "delaySec": 4.7, "yRatio": 0.60, "radius": 22, "speed": 292, "amplitude": 14, "frequency": 2.4 },
+    { "type": "charging_station", "delaySec": 5.8, "yRatio": 0.42, "radius": 22, "speed": 258, "amplitude": 8, "frequency": 1.6 },
+    { "type": "bonus_collectible", "delaySec": 6.95, "yRatio": 0.28, "radius": 17, "speed": 296, "amplitude": 16, "frequency": 2.6 }
+  ]
+}

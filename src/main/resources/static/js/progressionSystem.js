@@ -90,8 +90,17 @@ export class ProgressionSystem {
         this.save();
     }
 
+    grantAchievement(code, title, description) {
+        if (!code) return;
+        const list = this.getAchievements();
+        if (!list.some((item) => item?.code === code)) {
+            list.push({ code, title, description });
+            this.state.achievements = list;
+        }
+    }
+
     /**
-     * Records a completed level, updates personal bests, and unlocks the next level.
+     * Records a completed level, updates personal bests, unlocks the next level, and tracks local milestones.
      */
     recordCompletion(levelNumber, { score = 0, elapsedMs = 0, stars = 1 } = {}) {
         const key = String(levelNumber);
@@ -108,6 +117,17 @@ export class ProgressionSystem {
         if (levelNumber >= this.state.unlockedMaxLevel && levelNumber < this.totalLevels) {
             this.state.unlockedMaxLevel = levelNumber + 1;
             unlockedNextLevel = this.state.unlockedMaxLevel;
+        }
+
+        this.grantAchievement("FIRST_FLIGHT", "First Flight", "Clear your first Drone Dash circuit.");
+        if (stars >= 3) {
+            this.grantAchievement("PRECISION_ACE", "Precision Ace", "Achieve a 3-star rating on any circuit.");
+        }
+        if (levelNumber >= 16) {
+            this.grantAchievement("EXPERT_CHALLENGER", "Expert Challenger", "Complete an expert circuit (L16+).");
+        }
+        if (levelNumber === this.totalLevels) {
+            this.grantAchievement("SKY_SOVEREIGN", "Sky Sovereign Champion", "Complete the Final Sky Mission (Level 25).");
         }
 
         this.save();

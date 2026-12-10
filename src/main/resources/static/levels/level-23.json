@@ -1,0 +1,62 @@
+{
+  "levelNumber": 23,
+  "name": "Black Hole Escape",
+  "subtitle": "Event Horizon Breakout",
+  "description": "Break free from swirling gravitational black-hole singularities tearing asteroids, station debris, and light around the event horizon.",
+  "worldTheme": "black_hole",
+  "difficulty": "VERY HARD",
+  "targetRings": 23,
+  "parTimeMs": 44000,
+  "timeLimitMs": 69000,
+  "baseSpeed": 1.72,
+  "batteryDrainPerSec": 3.62,
+  "accentColor": "#fb923c",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "finishStyle": "singularity_warp",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "lightningValley": false, "hauntedSky": false, "timeWarp": false, "magneticStorm": false, "dragonsFlight": false,
+    "crystalKingdom": false, "cyberpunkMetropolis": false, "blackHoleEscape": true, "ultimateArena": false, "finalSkyMission": false,
+    "skyTop": "#01020a",
+    "skyMid": "#140624",
+    "skyBottom": "#270a1c",
+    "horizonGlow": "#fb923c",
+    "cloudTint": "rgba(251, 146, 60, 0.14)",
+    "gridColor": "rgba(192, 132, 252, 0.18)",
+    "silhouetteColor": "#090418",
+    "starCount": 145
+  },
+  "mechanics": {
+    "windForceX": -28, "windForceY": 0, "gustAmplitudeX": 26, "gustAmplitudeY": 44, "gustFrequency": 1.45,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 0.48, "airDragMultiplier": 0.72, "darkVisibility": 0.18, "magneticPulse": 0.35,
+    "heatIntensity": 0, "oceanCurrentStrength": 0, "lightningIntensity": 0
+  },
+  "completionCondition": { "minRings": 23, "maxTimeMs": 69000, "minHealthPct": 48 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 8, "label": "Photon Ring" },
+    { "id": "cp-2", "ringThreshold": 16, "label": "Schwarzschild Rim" }
+  ],
+  "obstaclePlacements": [
+    { "type": "black_hole_zone", "delaySec": 0.9, "yRatio": 0.46, "radius": 195, "speed": 274, "amplitude": 26, "frequency": 1.2 },
+    { "type": "asteroid", "delaySec": 1.95, "yRatio": 0.32, "radius": 32, "speed": 298, "angularSpeed": 1.8, "amplitude": 62, "frequency": 2.0 },
+    { "type": "floating_debris", "delaySec": 3.0, "yRatio": 0.64, "width": 116, "height": 18, "speed": 296, "angularSpeed": -1.75, "amplitude": 52, "frequency": 1.85 },
+    { "type": "black_hole_zone", "delaySec": 4.05, "yRatio": 0.56, "radius": 200, "speed": 280, "amplitude": 30, "frequency": 1.35 },
+    { "type": "gravity_zone", "anchor": "reverse", "delaySec": 5.1, "yRatio": 0.38, "radius": 175, "speed": 290, "amplitude": 24, "frequency": 1.4 },
+    { "type": "asteroid", "delaySec": 6.15, "yRatio": 0.54, "radius": 36, "speed": 310, "angularSpeed": -2.1, "amplitude": 68, "frequency": 2.2 },
+    { "type": "black_hole_zone", "delaySec": 7.2, "yRatio": 0.44, "radius": 205, "speed": 288, "amplitude": 28, "frequency": 1.5 }
+  ],
+  "collectiblePlacements": [
+    { "type": "energy_crystal", "delaySec": 0.45, "yRatio": 0.42, "radius": 20, "speed": 290, "amplitude": 18, "frequency": 2.2 },
+    { "type": "time_switch", "delaySec": 1.45, "yRatio": 0.62, "radius": 19, "speed": 286, "amplitude": 14, "frequency": 2.4 },
+    { "type": "energy_ring", "delaySec": 2.45, "yRatio": 0.36, "radius": 22, "speed": 296, "amplitude": 16, "frequency": 2.1 },
+    { "type": "battery_pack", "delaySec": 3.55, "yRatio": 0.52, "radius": 16, "speed": 284, "amplitude": 12, "frequency": 2.0 },
+    { "type": "energy_crystal", "delaySec": 4.6, "yRatio": 0.66, "radius": 20, "speed": 300, "amplitude": 18, "frequency": 2.3 },
+    { "type": "charging_station", "delaySec": 5.65, "yRatio": 0.46, "radius": 22, "speed": 262, "amplitude": 8, "frequency": 1.6 },
+    { "type": "bonus_collectible", "delaySec": 6.7, "yRatio": 0.30, "radius": 17, "speed": 304, "amplitude": 18, "frequency": 2.6 }
+  ]
+}

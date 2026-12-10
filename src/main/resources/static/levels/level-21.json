@@ -1,0 +1,62 @@
+{
+  "levelNumber": 21,
+  "name": "Crystal Kingdom",
+  "subtitle": "Prismatic Refraction Vault",
+  "description": "Soar through shimmering crystal caverns lined with jagged spires, reflective prism barriers, and secret upper crystal passages.",
+  "worldTheme": "crystal",
+  "difficulty": "EXPERT",
+  "targetRings": 21,
+  "parTimeMs": 42000,
+  "timeLimitMs": 66000,
+  "baseSpeed": 1.68,
+  "batteryDrainPerSec": 3.52,
+  "accentColor": "#e879f9",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "finishStyle": "crystal_prism",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "lightningValley": false, "hauntedSky": false, "timeWarp": false, "magneticStorm": false, "dragonsFlight": false,
+    "crystalKingdom": true, "cyberpunkMetropolis": false, "blackHoleEscape": false, "ultimateArena": false, "finalSkyMission": false,
+    "skyTop": "#0f0526",
+    "skyMid": "#3b0764",
+    "skyBottom": "#1e3a8a",
+    "horizonGlow": "#e879f9",
+    "cloudTint": "rgba(240, 171, 252, 0.16)",
+    "gridColor": "rgba(56, 189, 248, 0.22)",
+    "silhouetteColor": "#1e1b4b",
+    "starCount": 85
+  },
+  "mechanics": {
+    "windForceX": -24, "windForceY": 0, "gustAmplitudeX": 18, "gustAmplitudeY": 28, "gustFrequency": 1.35,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 0.96, "airDragMultiplier": 0.92, "darkVisibility": 0, "magneticPulse": 0.18,
+    "heatIntensity": 0, "oceanCurrentStrength": 0, "lightningIntensity": 0
+  },
+  "completionCondition": { "minRings": 21, "maxTimeMs": 66000, "minHealthPct": 45 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 7, "label": "Quartz Vault" },
+    { "id": "cp-2", "ringThreshold": 14, "label": "Prism Throne" }
+  ],
+  "obstaclePlacements": [
+    { "type": "crystal_spire", "anchor": "bottom", "delaySec": 0.85, "yRatio": 0.82, "width": 58, "height": 195, "speed": 288 },
+    { "type": "reflective_barrier", "delaySec": 1.9, "yRatio": 0.44, "width": 136, "height": 16, "speed": 294, "angularSpeed": 2.35, "amplitude": 46, "frequency": 1.95 },
+    { "type": "crystal_hidden_path", "delaySec": 2.95, "yRatio": 0.50, "width": 170, "height": 120, "speed": 288 },
+    { "type": "crystal_spire", "anchor": "top", "delaySec": 4.0, "yRatio": 0.18, "width": 62, "height": 200, "speed": 296 },
+    { "type": "reflective_barrier", "delaySec": 5.05, "yRatio": 0.58, "width": 142, "height": 16, "speed": 302, "angularSpeed": -2.55, "amplitude": 50, "frequency": 2.1 },
+    { "type": "crystal_hidden_path", "delaySec": 6.1, "yRatio": 0.48, "width": 174, "height": 120, "speed": 298 },
+    { "type": "crystal_spire", "anchor": "bottom", "delaySec": 7.15, "yRatio": 0.82, "width": 64, "height": 210, "speed": 304 }
+  ],
+  "collectiblePlacements": [
+    { "type": "energy_crystal", "delaySec": 0.45, "yRatio": 0.40, "radius": 20, "speed": 288, "amplitude": 16, "frequency": 2.2 },
+    { "type": "hidden_energy", "delaySec": 1.4, "yRatio": 0.16, "radius": 18, "speed": 292, "amplitude": 8, "frequency": 2.4 },
+    { "type": "energy_ring", "delaySec": 2.4, "yRatio": 0.62, "radius": 22, "speed": 292, "amplitude": 14, "frequency": 2.1 },
+    { "type": "battery_pack", "delaySec": 3.5, "yRatio": 0.46, "radius": 16, "speed": 280, "amplitude": 12, "frequency": 2.0 },
+    { "type": "coin", "delaySec": 4.55, "yRatio": 0.28, "radius": 13, "speed": 296, "amplitude": 14, "frequency": 2.6 },
+    { "type": "charging_station", "delaySec": 5.6, "yRatio": 0.56, "radius": 22, "speed": 260, "amplitude": 8, "frequency": 1.6 },
+    { "type": "energy_crystal", "delaySec": 6.65, "yRatio": 0.18, "radius": 20, "speed": 302, "amplitude": 14, "frequency": 2.3 }
+  ]
+}

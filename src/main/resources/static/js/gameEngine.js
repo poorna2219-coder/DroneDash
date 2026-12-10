@@ -101,6 +101,9 @@ export class DroneGameEngine {
     setTouchKey(code, pressed) {
         if (!code) return;
         if (pressed) {
+            if (this.running && !this.paused) {
+                this.sound.ensureContext();
+            }
             this.keys.add(code);
         } else {
             this.keys.delete(code);
@@ -124,6 +127,7 @@ export class DroneGameEngine {
             if (!this.running || this.paused || this.damageSequenceTimer > 0) {
                 return;
             }
+            this.sound.ensureContext();
             if (event.code === "KeyP" || event.code === "Escape") {
                 event.preventDefault();
                 this.pause();
@@ -275,6 +279,8 @@ export class DroneGameEngine {
         if (!this.running || !this.paused) {
             return;
         }
+        this.sound.ensureContext();
+        this.stopLoop();
         this.paused = false;
         this.lastFrameTime = performance.now();
         this.rafId = requestAnimationFrame((now) => this.loop(now));

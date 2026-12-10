@@ -225,7 +225,7 @@ const gameEngine = new DroneGameEngine(
 );
 
 const router = new ScreenRouter((screenName, prevScreen) => {
-    if (prevScreen === "game" && screenName !== "pause" && gameEngine.running) {
+    if (prevScreen === "game" && screenName !== "game" && screenName !== "pause" && gameEngine.running) {
         gameEngine.abort();
     }
     if (screenName === "levels") {
@@ -286,6 +286,9 @@ function isStaticOfflineError(err) {
 }
 
 function startCircuit(levelNumber = appState.selectedLevelNumber) {
+    if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+    }
     const safeLevelNum = progression.isUnlocked(levelNumber)
         ? levelNumber
         : progression.getUnlockedMaxLevel();
@@ -1041,11 +1044,14 @@ async function init() {
         applyPreferences();
     }
 
-    const initialScreen = router.resolveInitialScreen();
-    if (initialScreen === "game") {
-        startCircuit(appState.selectedLevelNumber);
-    } else {
-        router.navigate(initialScreen, { pushHistory: false });
+    const userNavigatedDuringInit = router.currentScreen !== "home" || gameEngine.running;
+    if (!userNavigatedDuringInit) {
+        const initialScreen = router.resolveInitialScreen();
+        if (initialScreen === "game") {
+            startCircuit(appState.selectedLevelNumber);
+        } else {
+            router.navigate(initialScreen, { pushHistory: false });
+        }
     }
 }
 

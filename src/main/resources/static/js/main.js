@@ -79,6 +79,7 @@ const appState = {
     controlSettings: loadSavedControls(),
     difficultyFilter: "ALL",
     settingsReturnScreen: "home",
+    backendAvailable: null,
     serverStatus: {
         status: "CONNECTING",
         totalLevels: 25,
@@ -280,6 +281,10 @@ function applyPreferences() {
     dom.legendSpecial.textContent = formatKeyCode(b.special);
 }
 
+function isStaticOfflineError(err) {
+    return !err || err.status === 0 || err.status === 404 || err.status === 405;
+}
+
 function startCircuit(levelNumber = appState.selectedLevelNumber) {
     const safeLevelNum = progression.isUnlocked(levelNumber)
         ? levelNumber
@@ -292,7 +297,9 @@ function startCircuit(levelNumber = appState.selectedLevelNumber) {
     const level = getSelectedLevel();
     gameEngine.start(level);
     loadLeaderboard(dom.leaderboardList, level.levelNumber);
-    DroneDashApi.saveSelectedLevel(appState.pilotName, safeLevelNum).catch(() => {});
+    if (appState.backendAvailable !== false) {
+        DroneDashApi.saveSelectedLevel(appState.pilotName, safeLevelNum).catch(() => {});
+    }
 }
 
 function openPauseScreen(snapshot = gameEngine.getSnapshot()) {
@@ -381,6 +388,12 @@ async function handleGameOver(result) {
 
     router.navigate("gameover", { pushHistory: false });
 
+    if (appState.backendAvailable === false) {
+        dom.gameoverSaveStatus.textContent = "Saved Locally (Offline Mode)";
+        dom.gameoverLeaderboardList.innerHTML = `<li class="muted-copy">Offline / Static Mode — Progress & personal bests retained locally.</li>`;
+        return;
+    }
+
     try {
         const [saved, progRes] = await Promise.all([
             DroneDashApi.submitScore({
@@ -419,14 +432,22 @@ async function handleGameOver(result) {
             refreshTelemetry()
         ]);
     } catch (err) {
-        dom.gameoverSaveStatus.textContent = err?.status >= 400
-            ? `Save Error: ${err.message}`
-            : "Offline (Local Saved)";
+        if (isStaticOfflineError(err)) {
+            appState.backendAvailable = false;
+            router.setHashMode(true);
+        }
+        dom.gameoverSaveStatus.textContent = isStaticOfflineError(err)
+            ? "Offline (Local Saved)"
+            : `Save Error: ${err.message}`;
         dom.gameoverLeaderboardList.innerHTML = `<li class="muted-copy">Backend sync unavailable — progress retained locally.</li>`;
     }
 }
 
 async function loadLeaderboard(targetEl, levelNumber, maxItems = 10) {
+    if (appState.backendAvailable === false) {
+        targetEl.innerHTML = `<li class="muted-copy">Offline / Static Mode — Personal bests saved locally in browser storage.</li>`;
+        return;
+    }
     try {
         const entries = await DroneDashApi.getLeaderboard(levelNumber);
         const sliced = entries.slice(0, maxItems);
@@ -519,7 +540,9 @@ function renderLevelsGrid() {
         btn.addEventListener("click", () => {
             appState.selectedLevelNumber = Number(btn.getAttribute("data-select-circuit"));
             localStorage.setItem(STORAGE_KEYS.selectedLevel, String(appState.selectedLevelNumber));
-            DroneDashApi.saveSelectedLevel(appState.pilotName, appState.selectedLevelNumber).catch(() => {});
+            if (appState.backendAvailable !== false) {
+                DroneDashApi.saveSelectedLevel(appState.pilotName, appState.selectedLevelNumber).catch(() => {});
+            }
             playUiBeep(620);
             applyPreferences();
             renderLevelsGrid();
@@ -573,11 +596,10 @@ function syncSettingsForm() {
 
 async function refreshTelemetry() {
     try {
-        const [status, levels] = await Promise.all([
-            DroneDashApi.getStatus(),
-            levelManager.loadAllLevels()
-        ]);
+        const status = await DroneDashApi.getStatus();
+        appState.backendAvailable = true;
         appState.serverStatus = status;
+        const levels = await levelManager.loadAllLevels();
         if (Array.isArray(levels) && levels.length > 0) {
             appState.levels = levels;
         }
@@ -591,8 +613,10 @@ async function refreshTelemetry() {
         dom.aboutTotalRuns.textContent = String(status.totalRunsRecorded);
         dom.aboutServerTime.textContent = new Date(status.serverTime).toLocaleTimeString();
     } catch {
+        appState.backendAvailable = false;
+        router.setHashMode(true);
         try {
-            const localLevels = await levelManager.loadAllLevels();
+            const localLevels = await levelManager.loadAllLevels({ preferStatic: true });
             if (Array.isArray(localLevels) && localLevels.length > 0) {
                 appState.levels = localLevels;
             }
@@ -627,10 +651,12 @@ function wireEvents() {
         progression.resetAll();
         appState.selectedLevelNumber = 1;
         localStorage.setItem(STORAGE_KEYS.selectedLevel, "1");
-        try {
-            await DroneDashApi.resetProgress(appState.pilotName);
-        } catch {
-            // Keep local reset even if backend is offline
+        if (appState.backendAvailable !== false) {
+            try {
+                await DroneDashApi.resetProgress(appState.pilotName);
+            } catch {
+                // Keep local reset even if backend is offline
+            }
         }
         playUiBeep(460);
         applyPreferences();
@@ -641,7 +667,9 @@ function wireEvents() {
         appState.muted = !appState.muted;
         localStorage.setItem(STORAGE_KEYS.muted, String(appState.muted));
         applyPreferences();
-        DroneDashApi.saveSettings(buildSettingsPayload()).catch(() => {});
+        if (appState.backendAvailable !== false) {
+            DroneDashApi.saveSettings(buildSettingsPayload()).catch(() => {});
+        }
         playUiBeep(700);
     };
 
@@ -768,14 +796,22 @@ function wireEvents() {
 
         applyPreferences();
         playUiBeep(820);
+        if (appState.backendAvailable === false) {
+            dom.settingsFeedback.textContent = "Preferences saved locally (offline / static mode).";
+            return;
+        }
         try {
             const progRes = await DroneDashApi.saveSettings(buildSettingsPayload());
             progression.hydrateFromServer(progRes);
             dom.settingsFeedback.textContent = "Preferences, controls & backend progress saved.";
         } catch (err) {
-            dom.settingsFeedback.textContent = err?.status >= 400
-                ? `Settings Error: ${err.message}`
-                : "Preferences saved locally (backend offline).";
+            if (isStaticOfflineError(err)) {
+                appState.backendAvailable = false;
+                router.setHashMode(true);
+            }
+            dom.settingsFeedback.textContent = isStaticOfflineError(err)
+                ? "Preferences saved locally (backend offline)."
+                : `Settings Error: ${err.message}`;
         }
     });
 
@@ -794,10 +830,12 @@ function wireEvents() {
         applyPreferences();
         syncSettingsForm();
         playUiBeep(540);
-        try {
-            await DroneDashApi.saveSettings(buildSettingsPayload());
-        } catch {
-            // Keep local defaults if backend is offline
+        if (appState.backendAvailable !== false) {
+            try {
+                await DroneDashApi.saveSettings(buildSettingsPayload());
+            } catch {
+                // Keep local defaults if backend is offline
+            }
         }
         dom.settingsFeedback.textContent = "Restored default settings & controls.";
     });
@@ -990,7 +1028,10 @@ async function restoreBackendProgress() {
 async function init() {
     applyPreferences();
     wireEvents();
-    await Promise.all([refreshTelemetry(), restoreBackendProgress()]);
+    await refreshTelemetry();
+    if (appState.backendAvailable) {
+        await restoreBackendProgress();
+    }
     applyPreferences();
 
     const params = new URLSearchParams(window.location.search);

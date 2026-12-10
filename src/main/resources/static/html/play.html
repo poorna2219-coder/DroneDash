@@ -2,10 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=/play">
+    <meta http-equiv="refresh" content="0; url=../#/play">
     <title>Redirecting to Drone Dash</title>
+    <script>
+        const target = window.location.pathname.includes("/html/") ? "../#/play" : "./#/play";
+        window.location.replace(target);
+    </script>
 </head>
 <body>
-<p>Redirecting to <a href="/play">Drone Dash Flight Arena</a>...</p>
+<p>Redirecting to <a href="../#/play">Drone Dash Flight Arena</a>...</p>
 </body>
 </html>

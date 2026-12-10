@@ -9,20 +9,23 @@ export class LevelManager {
         this.levels = [];
     }
 
-    async loadAllLevels() {
-        try {
-            const apiLevels = await DroneDashApi.getLevels();
-            if (Array.isArray(apiLevels) && apiLevels.length > 0) {
-                this.levels = apiLevels.sort((a, b) => a.levelNumber - b.levelNumber);
-                return this.levels;
+    async loadAllLevels({ preferStatic = false } = {}) {
+        if (!preferStatic) {
+            try {
+                const apiLevels = await DroneDashApi.getLevels();
+                if (Array.isArray(apiLevels) && apiLevels.length > 0) {
+                    this.levels = apiLevels.sort((a, b) => a.levelNumber - b.levelNumber);
+                    return this.levels;
+                }
+            } catch {
+                // Fallback to individual static level JSON files
             }
-        } catch {
-            // Fallback to individual static level JSON files
         }
 
         const requests = Array.from({ length: this.totalLevels }, (_, i) => {
             const num = String(i + 1).padStart(2, "0");
-            return fetch(`/levels/level-${num}.json`).then((res) => {
+            const levelUrl = new URL(`../levels/level-${num}.json`, import.meta.url).href;
+            return fetch(levelUrl).then((res) => {
                 if (!res.ok) throw new Error(`Missing level-${num}.json`);
                 return res.json();
             });

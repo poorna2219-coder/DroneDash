@@ -14,6 +14,7 @@ const ROUTE_BY_SCREEN = {
 
 const SCREEN_BY_PATH = {
     "/": "home",
+    "/index.html": "home",
     "/html/index.html": "home",
     "/play": "game",
     "/levels": "levels",
@@ -22,24 +23,54 @@ const SCREEN_BY_PATH = {
     "/about": "about"
 };
 
+/**
+ * Determines whether the current environment should use hash routes (#/play)
+ * instead of root-relative HTML5 history paths (/play), preserving subpath static hosting.
+ */
+function shouldDefaultToHashRouting() {
+    if (window.location.hash.startsWith("#/")) {
+        return true;
+    }
+    if (window.location.protocol === "file:" || window.location.hostname.endsWith(".github.io")) {
+        return true;
+    }
+    const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+    return !Object.prototype.hasOwnProperty.call(SCREEN_BY_PATH, normalizedPath);
+}
+
 export class ScreenRouter {
     constructor(onScreenChange) {
         this.onScreenChange = onScreenChange;
         this.currentScreen = "home";
         this.previousScreen = "home";
+        this.useHashRouting = shouldDefaultToHashRouting();
         this.screens = new Map();
 
         document.querySelectorAll("[data-screen]").forEach((section) => {
             this.screens.set(section.getAttribute("data-screen"), section);
         });
 
-        window.addEventListener("popstate", () => {
+        const handleRouteChange = () => {
             const target = this.resolveInitialScreen();
             this.navigate(target, { pushHistory: false });
-        });
+        };
+
+        window.addEventListener("popstate", handleRouteChange);
+        window.addEventListener("hashchange", handleRouteChange);
+    }
+
+    setHashMode(enabled) {
+        this.useHashRouting = Boolean(enabled);
     }
 
     resolveInitialScreen() {
+        const rawHash = window.location.hash || "";
+        if (rawHash.startsWith("#/")) {
+            const normalizedHashPath = rawHash.slice(1).split("?")[0].replace(/\/+$/, "") || "/";
+            if (SCREEN_BY_PATH[normalizedHashPath]) {
+                return SCREEN_BY_PATH[normalizedHashPath];
+            }
+        }
         const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
         return SCREEN_BY_PATH[normalizedPath] || "home";
     }
@@ -63,7 +94,12 @@ export class ScreenRouter {
 
         if (pushHistory) {
             const targetPath = ROUTE_BY_SCREEN[targetScreen] || "/";
-            if (window.location.pathname !== targetPath) {
+            if (this.useHashRouting) {
+                const targetHash = `#${targetPath}`;
+                if (window.location.hash !== targetHash) {
+                    window.location.hash = targetHash;
+                }
+            } else if (window.location.pathname !== targetPath) {
                 window.history.pushState({ screen: targetScreen }, "", targetPath);
             }
         }

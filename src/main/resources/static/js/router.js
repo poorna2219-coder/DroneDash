@@ -52,6 +52,9 @@ export class ScreenRouter {
 
         const handleRouteChange = () => {
             const target = this.resolveInitialScreen();
+            if (target === this.currentScreen && this.screens.get(target)?.classList.contains("screen-active")) {
+                return;
+            }
             this.navigate(target, { pushHistory: false });
         };
 

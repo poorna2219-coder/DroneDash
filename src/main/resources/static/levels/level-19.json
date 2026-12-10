@@ -1,0 +1,61 @@
+{
+  "levelNumber": 19,
+  "name": "Magnetic Storm",
+  "subtitle": "Ionized Tempest Surge",
+  "description": "Brave maximum magnetic storm interference where surging attraction/repulsion poles whip heavy metal blocks across every flight lane.",
+  "worldTheme": "magnetic_storm",
+  "difficulty": "EXPERT",
+  "targetRings": 20,
+  "parTimeMs": 42000,
+  "timeLimitMs": 63000,
+  "baseSpeed": 1.63,
+  "batteryDrainPerSec": 3.40,
+  "accentColor": "#e879f9",
+  "showFlightPath": false,
+  "hasFinishLine": true,
+  "finishStyle": "storm_nexus",
+  "background": {
+    "daySky": false, "mountainScape": false, "neonCity": false, "desertStorm": false,
+    "frozenWorld": false, "jungleEscape": false, "industrialFactory": false,
+    "outerSpace": false, "magneticWorld": false, "phantomChase": false,
+    "volcanoEscape": false, "oceanStorm": false, "cyberTunnel": false, "gravityWorld": false, "skyFortress": false,
+    "lightningValley": false, "hauntedSky": false, "timeWarp": false, "magneticStorm": true, "dragonsFlight": false,
+    "skyTop": "#0a021c",
+    "skyMid": "#3b0764",
+    "skyBottom": "#164e63",
+    "horizonGlow": "#e879f9",
+    "cloudTint": "rgba(232, 121, 249, 0.16)",
+    "gridColor": "rgba(34, 211, 238, 0.22)",
+    "silhouetteColor": "#1e1b4b",
+    "starCount": 100
+  },
+  "mechanics": {
+    "windForceX": -34, "windForceY": 0, "gustAmplitudeX": 30, "gustAmplitudeY": 44, "gustFrequency": 1.55,
+    "dustStormIntensity": 0, "snowStormIntensity": 0, "waterfallWindStrength": 0,
+    "gravityMultiplier": 0.96, "airDragMultiplier": 0.90, "darkVisibility": 0.1, "magneticPulse": 0.92,
+    "heatIntensity": 0, "oceanCurrentStrength": 0, "lightningIntensity": 0.35
+  },
+  "completionCondition": { "minRings": 20, "maxTimeMs": 63000, "minHealthPct": 40 },
+  "checkpoints": [
+    { "id": "cp-1", "ringThreshold": 7, "label": "Ion Eye" },
+    { "id": "cp-2", "ringThreshold": 14, "label": "Tempest Node" }
+  ],
+  "obstaclePlacements": [
+    { "type": "magnetic_zone", "anchor": "repel", "delaySec": 0.85, "yRatio": 0.42, "radius": 182, "speed": 284, "amplitude": 34, "frequency": 1.7 },
+    { "type": "floating_metal", "delaySec": 1.9, "yRatio": 0.60, "width": 112, "height": 28, "speed": 296, "angularSpeed": 1.35, "amplitude": 48, "frequency": 2.1 },
+    { "type": "security_barrier", "delaySec": 2.95, "yRatio": 0.36, "width": 148, "height": 16, "speed": 300, "angularSpeed": -2.75, "amplitude": 38, "frequency": 1.9 },
+    { "type": "magnetic_zone", "anchor": "attract", "delaySec": 4.0, "yRatio": 0.56, "radius": 185, "speed": 288, "amplitude": 36, "frequency": 1.8 },
+    { "type": "floating_metal", "delaySec": 5.05, "yRatio": 0.34, "width": 116, "height": 28, "speed": 304, "angularSpeed": -1.5, "amplitude": 52, "frequency": 2.25 },
+    { "type": "magnetic_pathway", "delaySec": 6.1, "yRatio": 0.50, "width": 124, "height": 134, "speed": 294, "amplitude": 42, "frequency": 1.65 },
+    { "type": "floating_metal", "delaySec": 7.15, "yRatio": 0.64, "width": 120, "height": 28, "speed": 308, "angularSpeed": 1.6, "amplitude": 56, "frequency": 2.35 }
+  ],
+  "collectiblePlacements": [
+    { "type": "magnetic_orb", "delaySec": 0.45, "yRatio": 0.44, "radius": 20, "speed": 288, "amplitude": 18, "frequency": 2.2 },
+    { "type": "magnetic_switch", "delaySec": 1.4, "yRatio": 0.56, "radius": 19, "speed": 286, "amplitude": 14, "frequency": 2.5 },
+    { "type": "magnetic_orb", "delaySec": 2.45, "yRatio": 0.32, "radius": 20, "speed": 292, "amplitude": 18, "frequency": 2.3 },
+    { "type": "battery_pack", "delaySec": 3.55, "yRatio": 0.62, "radius": 16, "speed": 278, "amplitude": 12, "frequency": 2.0 },
+    { "type": "coin", "delaySec": 4.6, "yRatio": 0.48, "radius": 13, "speed": 298, "amplitude": 14, "frequency": 2.7 },
+    { "type": "charging_station", "delaySec": 5.65, "yRatio": 0.50, "radius": 22, "speed": 260, "amplitude": 8, "frequency": 1.6 },
+    { "type": "bonus_collectible", "delaySec": 6.7, "yRatio": 0.30, "radius": 17, "speed": 302, "amplitude": 18, "frequency": 2.6 }
+  ]
+}
